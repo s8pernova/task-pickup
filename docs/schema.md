@@ -16,10 +16,10 @@ Create columns with the exact names below. Renaming a list or column later only 
 
 Create one item per trip per program cycle. Add an **Alt. Breaks** item each cycle for program-wide tasks. Keep past trips for reference.
 
-| Column         | Type | Notes                      |
-| -------------- | ---- | -------------------------- |
-| `Title`        | Text | Required, trip name        |
-| `ProgramCycle` | Text | Required, e.g. Spring 2027 |
+| Column         | Type   | Notes               |
+| -------------- | ------ | ------------------- |
+| `Title`        | Text   | Required, trip name |
+| `ProgramCycle` | Choice | e.g. Spring 2027    |
 
 ## Tasks
 
