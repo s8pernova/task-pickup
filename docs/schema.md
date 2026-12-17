@@ -19,7 +19,7 @@ Create one item per trip per program cycle. Keep past trips for reference.
 | Column         | Type       | Notes                                 |
 | -------------- | ---------- | ------------------------------------- |
 | `Title`        | Text       | Required, e.g. Dominican Republic     |
-| `ProgramCycle` | Choice     | e.g. Spring 2027                      |
+| `ProgramCycle` | Choice     | Required, e.g. Spring 2027            |
 | `TripName`     | Calculated | e.g. Dominican Republic (Spring 2027) |
 
 `TripName` returns a single line of text. It tells apart trips with the same title:
