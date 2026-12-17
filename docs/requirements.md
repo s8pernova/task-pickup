@@ -1,0 +1,22 @@
+# Requirements
+
+Task Pickup covers all Alternative Breaks trips and program-wide work. Task managers publish tasks and set capacity. Participants choose their own tasks and submit their work for review.
+
+## Task gallery
+
+- Filter by program cycle, trip, and estimated effort.
+- Show the trip or **Alt. Breaks** for program-wide tasks. Include the title, description, availability, and open spots. Leave out missing details like location or due date.
+- Use **View task** to see the full instructions, completion criteria, task owner, and participant names. See the [gallery card](concept-art/gallery-card.png) and [ADR 0006](adr/0006-card-design-and-accessibility.md).
+
+## Signing up
+
+1. Select **Join task** and wait for confirmation.
+2. Use **My tasks** to check progress, withdraw, or submit notes or a link.
+3. A reviewer accepts the work or returns it with feedback. The task manager closes the task.
+
+## Acceptance checks
+
+- One signup on a three-person task shows **Available** and **2 spots open**. The participant sees **Already signed up**.
+- If two people claim the last spot, only one succeeds. Retrying a claim never takes a second spot.
+- Participants can only change their own signup. Only authorized managers and maintainers can edit tasks and flows, respectively.
+- The card stays readable with a long title, a missing photo, or no deadline. Participant names are accessible without hovering.
