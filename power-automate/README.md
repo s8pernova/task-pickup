@@ -13,4 +13,4 @@
 
 The first signup changes the task to **Claimed**. The card still shows **Available** until the last spot fills. Closing or archiving the task changes the badge to **Closed**.
 
-If a refresh fails, rebuild the [gallery summary](/docs/schema.md#gallery-summary) from the current signups. Retrying the refresh should give the same counts. See [ADR 0007](/docs/adr/0007-signup-display-and-consistency.md).
+If a refresh fails, rebuild [`Participants`](/docs/schema.md#tasks) from the current signups. Retrying the refresh should give the same counts. See [ADR 0007](/docs/adr/0007-signup-display-and-consistency.md).

@@ -34,18 +34,14 @@ Create one item per trip per program cycle. Add an **Alt. Breaks** item each cyc
 | `DueDate`          | Date only      | Work deadline                                     |
 | `Capacity`         | Whole number   | Required, minimum 1, defaults to 1                |
 | `Status`           | Choice         | Draft (default), Open, Completed, Cancelled       |
+| `Participants`     | Person         | Multiple, people only. Everyone with a spot       |
 
 The program cycle comes from the trip, so don't add a separate column for it.
 
-### Gallery summary
+> [!NOTE]
+> Fill in `Participants` by hand for now. [Power Automate](/power-automate/README.md) will update it from Signups later.
 
-[Power Automate](/power-automate/README.md) updates this column from Signups.
-
-| Column         | Type              | Notes                             |
-| -------------- | ----------------- | --------------------------------- |
-| `Participants` | Person (multiple) | Everyone with a spot, people only |
-
-The card works out the rest. Open spots are `Capacity` minus the number of participants. An Open task shows **Available** until it has no spots left, then **Full**.
+The card works out open spots from `Capacity` minus the number of participants. An Open task shows **Available** until it has no spots left, then **Full**.
 
 ## Signups
 
