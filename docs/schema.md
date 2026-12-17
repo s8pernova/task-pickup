@@ -14,28 +14,37 @@ Create columns with the exact names below. Renaming a list or column later only 
 
 ## Trips
 
-Create one item per trip per program cycle. Add an **Alt. Breaks** item each cycle for program-wide tasks. Keep past trips for reference.
+Create one item per trip per program cycle. Keep past trips for reference.
 
-| Column         | Type   | Notes               |
-| -------------- | ------ | ------------------- |
-| `Title`        | Text   | Required, trip name |
-| `ProgramCycle` | Choice | e.g. Spring 2027    |
+| Column         | Type       | Notes                                 |
+| -------------- | ---------- | ------------------------------------- |
+| `Title`        | Text       | Required, e.g. Dominican Republic     |
+| `ProgramCycle` | Choice     | e.g. Spring 2027                      |
+| `TripName`     | Calculated | e.g. Dominican Republic (Spring 2027) |
+
+`TripName` returns a single line of text. It tells apart trips with the same title:
+
+```text
+=IF([ProgramCycle]="",[Title],[Title]&" ("&[ProgramCycle]&")")
+```
+
+SharePoint can't block duplicate trips here, so check that the trip and cycle don't already exist before adding one.
 
 ## Tasks
 
-| Column             | Type           | Notes                                             |
-| ------------------ | -------------- | ------------------------------------------------- |
-| `Title`            | Text           | Required, task name                               |
-| `Description`      | Multiline text | Plain text, including what counts as finished     |
-| `Trip`             | Lookup         | Required, Trips `Title`. Also show `ProgramCycle` |
-| `TaskLocation`     | Text           | Where the work takes place                        |
-| `EstimatedMinutes` | Whole number   | Minimum 1                                         |
-| `DueDate`          | Date only      | Work deadline                                     |
-| `Capacity`         | Whole number   | Required, minimum 1, defaults to 1                |
-| `Status`           | Choice         | Draft (default), Open, Completed, Cancelled       |
-| `Participants`     | Person         | Multiple, people only. Everyone with a spot       |
+| Column             | Type           | Notes                                            |
+| ------------------ | -------------- | ------------------------------------------------ |
+| `Title`            | Text           | Required, task name                              |
+| `Description`      | Multiline text | Plain text, including what counts as finished    |
+| `Trip`             | Lookup         | Trips `TripName`. Blank means all of Alt. Breaks |
+| `TaskLocation`     | Text           | Where the work takes place                       |
+| `EstimatedMinutes` | Whole number   | Minimum 1                                        |
+| `DueDate`          | Date only      | Work deadline                                    |
+| `Capacity`         | Whole number   | Required, minimum 1, defaults to 1               |
+| `Status`           | Choice         | Draft (default), Open, Completed, Cancelled      |
+| `Participants`     | Person         | Multiple, people only. Everyone with a spot      |
 
-The program cycle comes from the trip, so don't add a separate column for it.
+The program cycle comes from `TripName`, so don't add a separate column for it.
 
 > [!NOTE]
 > Fill in `Participants` by hand for now. [Power Automate](/power-automate/README.md) will update it from Signups later.
