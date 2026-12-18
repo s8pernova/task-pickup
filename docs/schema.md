@@ -4,11 +4,11 @@
 > This is the first version of the schema for [Task Pickup](/docs/adr/0002-program-wide-data-model.md).
 > Check the internal names in SharePoint before using them in a view or flow.
 
-| List    | Create it as        | Then rename it to             |
-| ------- | ------------------- | ----------------------------- |
-| Trips   | `TaskPickupTrips`   | `Task Pickup - Trips [WIP]`   |
-| Tasks   | `TaskPickup`        | `Task Pickup - Tasks [WIP]`   |
-| Signups | `TaskPickupSignups` | `Task Pickup - Signups [WIP]` |
+| List    | Create it as        | Then rename it to       |
+| ------- | ------------------- | ----------------------- |
+| Trips   | `TaskPickupTrips`   | `Task Pickup - Trips`   |
+| Tasks   | `TaskPickup`        | `Task Pickup - Tasks`   |
+| Signups | `TaskPickupSignups` | `Task Pickup - Signups` |
 
 Create columns with the exact names below. Renaming a list or column later only changes its label.
 

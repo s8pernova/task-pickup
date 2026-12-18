@@ -5,12 +5,12 @@
 
 ## Signing up workflow
 
-The Power Apps app starts this flow. The flow uses the owner's SharePoint connection, so participants only need read access. Give it a second owner. See [ADR 0009](/docs/adr/0009-power-apps-app.md).
+The Power Apps app starts this flow. The flow uses the owner's SharePoint connection. Give it a second owner. See [ADR 0009](/docs/adr/0009-power-apps-app.md).
 
-Before building, confirm that the flow can handle one request at a time and still reply to the app.
+A flow that replies to the app can't also limit itself to one run at a time. Power Automate refuses to save it with `InvalidConcurrencyConfiguration`. Until this is solved, two people who claim the last spot at the same moment could both get it. One possible fix is to recount after saving and withdraw the later signup.
 
 1. Check the signed-in participant and their existing signup.
-2. Check the task and count occupied spots in Signups. Process claims, withdrawals, and capacity changes one at a time so two people can't take the last spot.
+2. Check the task and count occupied spots in Signups. Make sure two people can't take the last spot.
 3. Save the signup and refresh the card. A withdrawal frees a spot. Submitted and completed work still counts toward capacity.
 
 ## Updating the gallery
