@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded
 
 ## Date
 
@@ -21,3 +21,4 @@ Decision details:
 - Store tasks in SharePoint lists and present them in a formatted gallery.
 - Use Power Automate for validated actions and notifications. Enforce access through permissions and workflow checks.
 - Limit changes to Task Pickup resources. Revisit Power Apps or a standalone interface if the gallery cannot support the participant experience.
+- [ADR 0009](0009-data-site-and-power-apps-app.md) superseded this decision on 2026-12-17 with a separate data site and a Power Apps app.

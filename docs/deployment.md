@@ -3,7 +3,7 @@
 > [!NOTE]
 > VT does not allow continuous deployment for sharepoints.
 
-Merge the reviewed change into `main`, then apply it manually in [Task Pickup [WIP]](https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks/Lists/Task%20Pickup%20WIP/AllItems.aspx) (VT login required).
+Merge the reviewed change into `main`, then apply it manually in the Task Pickup site (VT login required). See [ADR 0009](/docs/adr/0009-data-site-and-power-apps-app.md).
 
 ## Updating a view
 

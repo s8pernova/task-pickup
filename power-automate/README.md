@@ -5,6 +5,10 @@
 
 ## Signing up workflow
 
+The Power Apps app starts this flow. The flow uses the owner's SharePoint connection, so participants only need read access. Give it a second owner. See [ADR 0009](/docs/adr/0009-data-site-and-power-apps-app.md).
+
+Before building, confirm that the flow can handle one request at a time and still reply to the app.
+
 1. Check the signed-in participant and their existing signup.
 2. Check the task and count occupied spots in Signups. Process claims, withdrawals, and capacity changes one at a time so two people can't take the last spot.
 3. Save the signup and refresh the card. A withdrawal frees a spot. Submitted and completed work still counts toward capacity.

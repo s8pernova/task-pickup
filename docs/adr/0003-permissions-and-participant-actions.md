@@ -20,4 +20,4 @@ Decision details:
 
 - Participants read published tasks and request actions on their own signups. Verify the signed-in caller and permitted action before each write.
 - Task managers maintain tasks. Only explicitly authorized maintainers may change flows.
-- Check effective access on each Task Pickup list with an ordinary participant account. Involve a site owner if inherited access requires changes.
+- Check effective access on each Task Pickup list with an ordinary participant account. Set up access on the data site under [ADR 0009](0009-data-site-and-power-apps-app.md).
