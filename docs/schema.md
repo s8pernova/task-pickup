@@ -55,12 +55,12 @@ The card works out open spots from `Capacity` minus the number of participants. 
 
 Keep one item per participant per task. Reuse it when someone rejoins.
 
-| Column        | Type   | Notes                                         |
-| ------------- | ------ | --------------------------------------------- |
-| `Title`       | Text   | Not required                                  |
-| `Task`        | Lookup | Required, Tasks `Title`                       |
-| `Participant` | Person | Required, one person                          |
-| `SignupKey`   | Text   | Unique, made from the task ID and participant |
-| `Progress`    | Choice | Claimed (default), Completed, Withdrawn       |
+| Column        | Type   | Notes                                                   |
+| ------------- | ------ | ------------------------------------------------------- |
+| `Title`       | Text   | Not required                                            |
+| `Task`        | Lookup | Required, Tasks `Title`                                 |
+| `Participant` | Person | Required, one person                                    |
+| `SignupKey`   | Text   | Required, unique, made from the task ID and participant |
+| `Progress`    | Choice | Claimed (default), Completed, Withdrawn                 |
 
 Claimed and Completed signups hold a spot. Withdrawn signups free it.
