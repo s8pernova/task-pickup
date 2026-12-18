@@ -1,6 +1,7 @@
 {
 	"width": 370,
 	"height": 240,
+	"hideSelection": true,
 	"formatter": {
 		"elmType": "div",
 		"style": {
