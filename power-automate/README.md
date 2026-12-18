@@ -5,7 +5,7 @@
 
 ## Signing up workflow
 
-The Power Apps app starts this flow. The flow uses the owner's SharePoint connection, so participants only need read access. Give it a second owner. See [ADR 0009](/docs/adr/0009-data-site-and-power-apps-app.md).
+The Power Apps app starts this flow. The flow uses the owner's SharePoint connection, so participants only need read access. Give it a second owner. See [ADR 0009](/docs/adr/0009-power-apps-app.md).
 
 Before building, confirm that the flow can handle one request at a time and still reply to the app.
 
