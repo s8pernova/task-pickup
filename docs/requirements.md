@@ -5,7 +5,8 @@ Task Pickup covers all Alternative Breaks trips and program-wide work. Task mana
 ## Task gallery
 
 - Filter by program cycle, trip, and estimated effort.
-- Show the trip or **Alt. Breaks** for program-wide tasks. Include the title, description, availability, and open spots. Leave out missing details like location or due date.
+- List trips by how many open tasks they have, most first, then A to Z. Show the top 4 until the user expands the list. Each trip's bar uses the highest count in the list as its maximum.
+- Show the trip or **Alt. Breaks** for program-wide tasks. Include the title, description, availability, and open spots when the task has a limit. Leave out missing details like location or due date.
 - Use **View task** to see the full instructions, completion criteria, task owner, and participant names. See the [gallery card](concept-art/gallery-card.png) and [ADR 0006](adr/0006-card-design-and-accessibility.md).
 
 ## Signing up
@@ -17,6 +18,7 @@ Task Pickup covers all Alternative Breaks trips and program-wide work. Task mana
 ## Acceptance checks
 
 - One signup on a three-person task shows **Available** and **2 spots open**. The participant sees **Already signed up**.
+- A task with no capacity shows **Available** with no spot count, and never fills.
 - If two people claim the last spot, only one succeeds. Retrying a claim never takes a second spot.
 - Participants can only change their own signup. Only authorized managers and maintainers can edit tasks and flows, respectively.
 - The card stays readable with a long title, a missing photo, or no deadline. Participant names are accessible without hovering.

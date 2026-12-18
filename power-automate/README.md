@@ -15,7 +15,7 @@ Each click starts a new run, and Power Apps doesn't stop repeated clicks. Guard 
 - In the flow, find the participant's signup by [`SignupKey`](/docs/schema.md#signups) and update it instead of adding another. Joining sets `Progress` to Claimed, and withdrawing sets it to Withdrawn. SharePoint rejects a second item with the same key.
 
 1. Check the signed-in participant and their existing signup.
-2. Check the task and count occupied spots in Signups. Make sure two people can't take the last spot.
+2. Check the task and count occupied spots in Signups. Make sure two people can't take the last spot. Skip the count when `Capacity` is blank.
 3. Save the signup and refresh the card. A withdrawal frees a spot. Submitted and completed work still counts toward capacity.
 
 ## Updating the gallery

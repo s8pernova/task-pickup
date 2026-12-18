@@ -40,7 +40,7 @@ SharePoint can't block duplicate trips here, so check that the trip and cycle do
 | `TaskLocation`     | Text           | Where the work takes place                       |
 | `EstimatedMinutes` | Whole number   | Minimum 1                                        |
 | `DueDate`          | Date only      | Work deadline                                    |
-| `Capacity`         | Whole number   | Required, minimum 1, defaults to 1               |
+| `Capacity`         | Whole number   | Minimum 1, defaults to 1. Blank means no limit   |
 | `Status`           | Choice         | Draft (default), Open, Completed, Cancelled      |
 | `Participants`     | Person         | Multiple, people only. Everyone with a spot      |
 
@@ -49,7 +49,7 @@ The program cycle comes from `TripName`, so don't add a separate column for it.
 > [!NOTE]
 > Fill in `Participants` by hand for now. [Power Automate](/power-automate/README.md) will update it from Signups later.
 
-The card works out open spots from `Capacity` minus the number of participants. An Open task shows **Available** until it has no spots left, then **Full**.
+The card works out open spots from `Capacity` minus the number of participants. An Open task shows **Available** until it has no spots left, then **Full**. A task with no `Capacity` stays **Available** and shows no spot count.
 
 ## Signups
 
