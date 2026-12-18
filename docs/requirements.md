@@ -6,7 +6,8 @@ Task Pickup covers all Alternative Breaks trips and program-wide work. Task mana
 
 - Filter by program cycle, trip, and estimated effort.
 - List trips by how many open tasks they have, most first, then A to Z. Show the top 4 until the user expands the list. Each trip's bar uses the highest count in the list as its maximum.
-- Show the trip or **Alt. Breaks** for program-wide tasks. Include the title, description, availability, and open spots when the task has a limit. Leave out missing details like location or due date.
+- Show the trip, or **Program-wide** for tasks with no trip. Include the title, description, availability, and open spots when the task has a limit. Leave out missing details like location or due date.
+- On cards, list participants as "Just you", "You and Morgan Lee", or "You and 3 others" once there are three or more. Show two avatars, then "…".
 - Use **View task** to see the full instructions, completion criteria, task owner, and participant names. See the [gallery card](concept-art/gallery-card.png) and [ADR 0006](adr/0006-card-design-and-accessibility.md).
 
 ## Signing up

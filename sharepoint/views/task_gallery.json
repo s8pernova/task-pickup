@@ -35,9 +35,9 @@
 							{
 								"elmType": "div",
 								"attributes": {
-									"title": "=if([$Trip.lookupValue] == '', 'Alt. Breaks', [$Trip.lookupValue])"
+									"title": "=if([$Trip.lookupValue] == '', 'Program-wide', [$Trip.lookupValue])"
 								},
-								"txtContent": "=if([$Trip.lookupValue] == '', 'Alt. Breaks', [$Trip.lookupValue])",
+								"txtContent": "=if([$Trip.lookupValue] == '', 'Program-wide', [$Trip.lookupValue])",
 								"style": {
 									"flex": "0 1 auto",
 									"min-width": "0",

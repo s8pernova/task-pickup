@@ -47,7 +47,7 @@
 								"attributes": {
 									"title": "[$Trip.lookupValue]"
 								},
-								"txtContent": "=if([$Trip.lookupValue] == '', 'Alt. Breaks', [$Trip.lookupValue])"
+								"txtContent": "=if([$Trip.lookupValue] == '', 'Program-wide', [$Trip.lookupValue])"
 							},
 							{
 								"elmType": "span",

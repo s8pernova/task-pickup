@@ -36,7 +36,7 @@ SharePoint can't block duplicate trips here, so check that the trip and cycle do
 | ------------------ | -------------- | ------------------------------------------------ |
 | `Title`            | Text           | Required, task name                              |
 | `Description`      | Multiline text | Plain text, including what counts as finished    |
-| `Trip`             | Lookup         | Trips `TripName`. Blank means all of Alt. Breaks |
+| `Trip`             | Lookup         | Trips `TripName`. Blank means program-wide       |
 | `TaskLocation`     | Text           | Where the work takes place                       |
 | `EstimatedMinutes` | Whole number   | Minimum 1                                        |
 | `DueDate`          | Date only      | Work deadline                                    |
