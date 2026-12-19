@@ -4,9 +4,7 @@ Task Pickup helps VT Engage Alternative Breaks participants find work across tri
 
 **Prototype status.** The three lists are in the [VT Engage Alternative Breaks site](https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks) (VT login required). Participants will use a Power Apps app ([ADR 0009](docs/adr/0009-power-apps-app.md)). The [gallery card](docs/concept-art/gallery-card.png) is the design reference. Participant permissions, the app, and the signup flows are proposals. The first release still needs verification in SharePoint.
 
-<p style="text-align: center;">
-    <img src="docs/concept-art/gallery-card.png" width="300">
-</p>
+<img src="docs/concept-art/high-fidelity-prototype.png">
 
 ## Project guide
 
