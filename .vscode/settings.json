@@ -1,8 +1,0 @@
-{
-	"json.schemas": [
-		{
-			"fileMatch": ["/sharepoint/views/*.json"],
-			"url": "./schemas/tile-formatting.schema.json"
-		}
-	]
-}
