@@ -3,12 +3,12 @@
 > [!NOTE]
 > VT does not allow continuous deployment for sharepoints.
 
-Merge the reviewed change into `main`, then apply it manually in the VT Engage Alternative Breaks site (VT login required). See [ADR 0009](/docs/adr/0009-power-apps-app.md).
+Merge the reviewed change into `main`, then apply it manually in Power Apps or the VT Engage Alternative Breaks site (VT login required). See [ADR 0009](/docs/adr/0009-power-apps-app.md).
 
-## Updating a view
+## Updating the app
 
-1. Open **Task gallery** or **My tasks**. Save a copy of the current formatting.
-2. Check the [column names](/docs/schema.md) and make sure the view includes every field the formatter uses.
-3. Go to **Format current view > Advanced mode**. Paste the matching [view JSON](/sharepoint/views/) and select **Preview**.
-4. Run the [acceptance checks](/docs/requirements.md#acceptance-checks) with test tasks. Save, reload, and check the view as a participant.
+1. Open the app in Power Apps Studio, make the change, and select **Save**. Participants keep the published version until you publish.
+2. Check the [column names](/docs/schema.md) used by any changed formula.
+3. Play the app and run the [acceptance checks](/docs/requirements.md#acceptance-checks) with test tasks.
+4. Select **Publish**. To undo, restore an earlier version from the app's **Details > Versions**.
 5. Tag the verified commit and list any manual changes in the release notes.
