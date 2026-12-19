@@ -18,3 +18,14 @@ jobs:
               uses: lycheeverse/lychee-action@v2
               with:
                   args: --offline --include-fragments --root-dir ${{ github.workspace }} --no-progress '**/*.md'
+
+    app-source:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Check power-apps/Src matches the app file
+              run: |
+                  tmp="$(mktemp -d)"
+                  unzip -qq power-apps/TaskPickup.msapp 'Src\\*' -x 'Src\\_EditorState.pa.yaml' -d "$tmp" || true
+                  diff -r "$tmp/Src" power-apps/Src
