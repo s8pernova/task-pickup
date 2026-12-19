@@ -15,6 +15,7 @@ Task Pickup helps VT Engage Alternative Breaks participants find work across tri
 | Understand claims, withdrawals, and failed updates | [Power Automate workflows](power-automate/README.md)       |
 | Set up list permissions and the app                | [ADR 0009](docs/adr/0009-power-apps-app.md)                |
 | Preview, publish, or restore a change              | [Manual deployment](docs/deployment.md)                    |
+| Save or restore a copy of the app                  | [Power Apps app](power-apps/README.md)                     |
 | Change a design decision                           | [Decision records](docs/adr/)                              |
 
 ## Tool stack

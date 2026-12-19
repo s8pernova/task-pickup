@@ -11,4 +11,5 @@ Merge the reviewed change into `main`, then apply it manually in Power Apps or t
 2. Check the [column names](/docs/schema.md) used by any changed formula.
 3. Play the app and run the [acceptance checks](/docs/requirements.md#acceptance-checks) with test tasks.
 4. Select **Publish**. To undo, restore an earlier version from the app's **Details > Versions**.
-5. Tag the verified commit and list any manual changes in the release notes.
+5. [Save a copy of the app](/power-apps/README.md#saving-a-copy) to the repo.
+6. Tag the verified commit and list any manual changes in the release notes.
