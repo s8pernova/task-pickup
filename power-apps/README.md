@@ -18,8 +18,10 @@ After each publish:
 3. From the repo root, refresh the code:
 
     ```bash
-    rm -rf power-apps/Src && unzip -q power-apps/TaskPickup.msapp 'Src/*' -d power-apps
+    rm -rf power-apps/Src && unzip -qq power-apps/TaskPickup.msapp 'Src\\*' -x 'Src\\_EditorState.pa.yaml' -d power-apps
     ```
+
+    The `.msapp` is zipped on Windows, so `unzip` warns that it uses backslashes. The files still unpack.
 
 4. Commit both with the release.
 

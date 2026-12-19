@@ -1,0 +1,449 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  TasksScreen:
+    Properties:
+      Fill: =ColorWhite
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    Children:
+      - PageRow:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Horizontal
+            Width: =Parent.Width
+          Children:
+            - Sidebar:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  Fill: =ColorWhite
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Width: =320
+            - Main:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  BorderStyle: =BorderStyle.None
+                  DropShadow: =DropShadow.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  PaddingBottom: =16
+                  PaddingRight: =16
+                Children:
+                  - TopBar:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =64
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =16
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - PageTitle:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =ColorInk
+                              Font: =AppFont
+                              FontWeight: =FontWeight.Bold
+                              Size: =SizeTitleLarge
+                              Text: ="Tasks"
+                              Width: =200
+                  - TaskShell:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorCanvas
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingLeft: =Max(24, (Self.Width - 1264) / 2)
+                        PaddingRight: =Max(24, (Self.Width - 1264) / 2)
+                        PaddingTop: =20
+                        RadiusBottomLeft: =RadiusShell
+                        RadiusBottomRight: =RadiusShell
+                        RadiusTopLeft: =RadiusShell
+                        RadiusTopRight: =RadiusShell
+                      Children:
+                        - TaskGallery:
+                            Control: Gallery@2.15.0
+                            Variant: Vertical
+                            Properties:
+                              Items: =OpenTasks
+                              TemplatePadding: =0
+                              TemplateSize: =203
+                              WrapCount: =If(Self.Width >= 1100, 3, 2)
+                            Children:
+                              - Card:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =ColorLine
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =ColorWhite
+                                    Height: =191
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    RadiusBottomLeft: =RadiusLarge
+                                    RadiusBottomRight: =RadiusLarge
+                                    RadiusTopLeft: =RadiusLarge
+                                    RadiusTopRight: =RadiusLarge
+                                    Width: =Parent.TemplateWidth - 16
+                                    X: =8
+                                    Y: =6
+                              - DateTile:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorCanvas, ColorAccentSoft)
+                                    Height: =44
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    RadiusBottomLeft: =RadiusMedium
+                                    RadiusBottomRight: =RadiusMedium
+                                    RadiusTopLeft: =RadiusMedium
+                                    RadiusTopRight: =RadiusMedium
+                                    Visible: =!IsBlank(ThisItem.DueDate)
+                                    Width: =40
+                                    X: =24
+                                    Y: =23
+                              - DateMonth:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorMuted, ColorAccent)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =16
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeOverline
+                                    Text: =Upper(Text(ThisItem.DueDate, "mmm"))
+                                    Visible: =!IsBlank(ThisItem.DueDate)
+                                    Width: =40
+                                    X: =24
+                                    Y: =27
+                              - DateDay:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorMuted, ColorAccent)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeTitleMedium
+                                    Text: =Text(ThisItem.DueDate, "d")
+                                    Visible: =!IsBlank(ThisItem.DueDate)
+                                    Width: =40
+                                    X: =24
+                                    Y: =42
+                              - TripDot:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Coalesce(LookUp(TripColors, Name = ThisItem.TripTitle, Color), ColorMuted)
+                                    Height: =8
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    Width: =8
+                                    X: =If(IsBlank(ThisItem.DueDate), 24, 80)
+                                    Y: =29
+                              - TripLabel:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =20
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: =ThisItem.TripTitle
+                                    Width: =Badge.X - Self.X - 8
+                                    X: =TripDot.X + 13
+                                    Y: =23
+                              - Badge:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =Switch(BadgeText.Text, "You're in", ColorAccentSoft, "Full", ColorCanvas, "Due soon", ColorWarningSoft, ColorPositiveSoft)
+                                    Height: =22
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    RadiusBottomLeft: =11
+                                    RadiusBottomRight: =11
+                                    RadiusTopLeft: =11
+                                    RadiusTopRight: =11
+                                    Width: =Len(BadgeText.Text) * 7 + 20
+                                    X: =Parent.TemplateWidth - 24 - Self.Width
+                                    Y: =22
+                              - BadgeText:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =Switch(Self.Text, "You're in", ColorAccent, "Full", ColorMuted, "Due soon", ColorWarning, ColorPositive)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =22
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: |-
+                                      =If(
+                                          ThisItem.IsMine, "You're in",
+                                          ThisItem.IsFull, "Full",
+                                          !IsBlank(ThisItem.DueDate) && DateDiff(Today(), ThisItem.DueDate) <= 2, "Due soon",
+                                          "Available"
+                                      )
+                                    Width: =Badge.Width
+                                    X: =Badge.X
+                                    Y: =22
+                              - TaskTitle:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorMuted, ColorInk)
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =26
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeTitleMedium
+                                    Text: =ThisItem.Title
+                                    Width: =Parent.TemplateWidth - Self.X - 24
+                                    Wrap: =false
+                                    X: =If(IsBlank(ThisItem.DueDate), 24, 80)
+                                    Y: =43
+                              - Description:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =36
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =9.75
+                                    Text: =ThisItem.Description
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Width: =Parent.TemplateWidth - 48
+                                    X: =24
+                                    Y: =81
+                              - ClockIcon:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =14
+                                    Icon: =Icon.Clock
+                                    Visible: =!IsBlank(ThisItem.EstimatedMinutes)
+                                    Width: =14
+                                    X: =24
+                                    Y: =121
+                              - Minutes:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =18
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =9.75
+                                    Text: =ThisItem.EstimatedMinutes & " min"
+                                    Visible: =!IsBlank(ThisItem.EstimatedMinutes)
+                                    Width: =66
+                                    X: =42
+                                    Y: =119
+                              - PlaceIcon:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =14
+                                    Icon: =Icon.Waypoint
+                                    Visible: =!IsBlank(ThisItem.TaskLocation)
+                                    Width: =14
+                                    X: =If(IsBlank(ThisItem.EstimatedMinutes), 24, 112)
+                                    Y: =121
+                              - Place:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =18
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =9.75
+                                    Text: =ThisItem.TaskLocation
+                                    Visible: =!IsBlank(ThisItem.TaskLocation)
+                                    Width: =Parent.TemplateWidth - Self.X - 24
+                                    X: =PlaceIcon.X + 18
+                                    Y: =119
+                              - Divider:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =ColorLine
+                                    Height: =1
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    Width: =Parent.TemplateWidth - 48
+                                    X: =24
+                                    Y: =145
+                              - AvatarGallery:
+                                  Control: Gallery@2.15.0
+                                  Variant: Horizontal
+                                  Properties:
+                                    Height: =24
+                                    Items: |
+                                      =With(
+                                          {
+                                              people: ForAll(
+                                                  FirstN(ThisItem.Participants, 2),
+                                                  With(
+                                                      {d: DisplayName, c: Find(",", DisplayName)},
+                                                      With(
+                                                          {full: If(c > 0, Trim(Mid(d, c + 1)) & " " & Trim(Left(d, c - 1)), d)},
+                                                          {Kind: "person", Name: full, Initials: Upper(Left(full, 1) & Left(Last(Split(full, " ")).Value, 1))}
+                                                      )
+                                                  )
+                                              )
+                                          },
+                                          Filter(
+                                              Ungroup(
+                                                  Table(
+                                                      {Rows: people},
+                                                      {Rows: If(ThisItem.PeopleCount > 2, Table({Kind: "more", Name: "", Initials: "..."}), Filter(Table({Kind: "", Name: "", Initials: ""}), false))},
+                                                      {Rows: ForAll(Sequence(Min(2, Coalesce(ThisItem.OpenSpots, 0))), {Kind: "open", Name: "", Initials: ""})}
+                                                  ),
+                                                  Rows
+                                              ),
+                                              !IsBlank(Kind)
+                                          )
+                                      )
+                                    ShowScrollbar: =false
+                                    TemplatePadding: =0
+                                    TemplateSize: =28
+                                    Width: =CountRows(Self.AllItems) * 28
+                                    X: =24
+                                    Y: =159
+                                  Children:
+                                    - Avatar:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =ColorMuted
+                                          BorderStyle: =BorderStyle.Dashed
+                                          BorderThickness: =If(ThisItem.Kind = "open", 1, 0)
+                                          DropShadow: =DropShadow.None
+                                          Fill: =Switch(ThisItem.Kind, "person", Index(AvatarColors, Mod(Len(ThisItem.Name), 4) + 1).Value, "more", ColorLine, ColorWhite)
+                                          Height: =24
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          Width: =24
+                                    - Initials:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =If(ThisItem.Kind = "person", ColorWhite, ColorInk2)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =24
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =7.5
+                                          Text: =ThisItem.Initials
+                                          Width: =24
+                              - People:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorInk2
+                                    Height: =20
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =9.75
+                                    Text: |-
+                                      =With(
+                                          {
+                                              n: ThisItem.PeopleCount,
+                                              names: ForAll(
+                                                  FirstN(Filter(ThisItem.Participants, Lower(Email) <> MyEmail), 2),
+                                                  With(
+                                                      {d: DisplayName, c: Find(",", DisplayName)},
+                                                      If(c > 0, Trim(Mid(d, c + 1)) & " " & Trim(Left(d, c - 1)), d)
+                                                  )
+                                              )
+                                          },
+                                          If(
+                                              n = 0, "No one yet",
+                                              ThisItem.IsMine && n = 1, "Just you",
+                                              ThisItem.IsMine && n = 2, "You and " & First(names).Value,
+                                              ThisItem.IsMine, "You and " & (n - 1) & " others",
+                                              n = 1, First(names).Value,
+                                              n = 2, Concat(names, Value, ", "),
+                                              First(names).Value & " and " & (n - 1) & " others"
+                                          ) & If(ThisItem.OpenSpots > 0, " · " & ThisItem.OpenSpots & " open", "")
+                                      )
+                                    Width: =If(ActionButton.Visible, ActionButton.X, Parent.TemplateWidth - 24) - Self.X - 8
+                                    X: =AvatarGallery.X + AvatarGallery.Width + 6
+                                    Y: =161
+                              - ActionButton:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderThickness: =0
+                                    Color: =If(ThisItem.IsMine, ColorPositive, ColorWhite)
+                                    Fill: =If(ThisItem.IsMine, ColorPositiveSoft, ColorAccent)
+                                    Height: =28
+                                    HoverColor: =Self.Color
+                                    HoverFill: =ColorFade(Self.Fill, -10%)
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PressedFill: =ColorFade(Self.Fill, -20%)
+                                    RadiusBottomLeft: =RadiusSmall
+                                    RadiusBottomRight: =RadiusSmall
+                                    RadiusTopLeft: =RadiusSmall
+                                    RadiusTopRight: =RadiusSmall
+                                    Size: =9.75
+                                    Text: =If(ThisItem.IsMine, "Mark done", "Join")
+                                    Visible: =ThisItem.IsMine || !ThisItem.IsFull
+                                    Width: =If(ThisItem.IsMine, 96, 48)
+                                    X: =Parent.TemplateWidth - 24 - Self.Width
+                                    Y: =157

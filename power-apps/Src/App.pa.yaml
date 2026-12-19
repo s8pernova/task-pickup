@@ -1,0 +1,86 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    Formulas: |-
+      =// Colors (Figma: Color variables)
+      ColorInk = ColorValue("#14202B");
+      ColorInk2 = ColorValue("#4F5F6D");
+      ColorMuted = ColorValue("#66737F");
+      ColorLine = ColorValue("#DDE4EA");
+      ColorCanvas = ColorValue("#F3F6F8");
+      ColorWhite = ColorValue("#FFFFFF");
+      ColorAccent = ColorValue("#0F6E8C");
+      ColorAccentSoft = ColorValue("#E1F0F5");
+      ColorSelected = ColorValue("#0A4A5E");
+      ColorHeat0 = ColorValue("#EEF2F5");
+      ColorHeat1 = ColorValue("#CFE6EE");
+      ColorHeat2 = ColorValue("#8CC4D6");
+      ColorHeat3 = ColorValue("#3F97B3");
+      ColorPositive = ColorValue("#2E7D4F");
+      ColorPositiveSoft = ColorValue("#E3F2E8");
+      ColorWarning = ColorValue("#B45309");
+      ColorWarningSoft = ColorValue("#FDF0DC");
+      ColorProgramWide = ColorValue("#7A1E3A");
+
+      // Font and text sizes (points = pixels x 0.75)
+      AppFont = Font.'Open Sans';
+      SizeTitleLarge = 16.5;    // 22 px
+      SizeTitleMedium = 13.5;   // 18 px
+      SizeHeading = 12;         // 16 px
+      SizeBody = 10.5;          // 14 px
+      SizeCaption = 9;          // 12 px
+      SizeOverline = 8.25;      // 11 px
+
+      // Corners
+      RadiusSmall = 4;
+      RadiusMedium = 6;
+      RadiusLarge = 8;
+      RadiusShell = 16;
+
+      // The person using the app, lowercased for matching
+      MyEmail = Lower(User().Email);
+
+      // Trip dot colors, matched by trip title. Other trips get ColorMuted.
+      TripColors = Table(
+          {Name: "Program-wide", Color: ColorValue("#7A1E3A")},
+          {Name: "James River", Color: ColorValue("#24563A")},
+          {Name: "DR (Winter)", Color: ColorValue("#1D4E73")},
+          {Name: "DR (Thanksgiving)", Color: ColorValue("#9A4410")},
+          {Name: "DR (Summer)", Color: ColorValue("#9C3D5A")},
+          {Name: "SCNTR", Color: ColorValue("#6B3F7A")},
+          {Name: "Rainy Day", Color: ColorValue("#146C6C")},
+          {Name: "Conserving Carolina", Color: ColorValue("#5C6B1F")},
+          {Name: "Further Along", Color: ColorValue("#3D4A8F")}
+      );
+      AvatarColors = [ColorValue("#5B6C8F"), ColorValue("#6B4E7A"), ColorValue("#8A5A3C"), ColorValue("#3F6B52")];
+
+      // Trip titles, loaded once
+      TripTitles = ShowColumns('Task Pickup - Trips', ID, Title);
+
+      // Open tasks with the extra details the cards need
+      TaskRows = AddColumns(
+          Filter('Task Pickup - Tasks', Status.Value = "Open"),
+          TripTitle, If(IsBlank(Trip.Id), "Program-wide", LookUp(TripTitles, ID = Trip.Id, Title)),
+          PeopleCount, CountRows(Participants),
+          IsMine, !IsBlank(LookUp(Participants, Lower(Email) = MyEmail)),
+          SortDate, Coalesce(DueDate, Date(9999, 12, 31))
+      );
+
+      // What the grid shows: due today or later, no due date, or one you joined (ADR 0010)
+      OpenTasks = Sort(
+          AddColumns(
+              Filter(TaskRows, IsBlank(DueDate) || DueDate >= Today() || IsMine),
+              OpenSpots, If(IsBlank(Capacity), Blank(), Max(0, Capacity - PeopleCount)),
+              IsFull, !IsBlank(Capacity) && PeopleCount >= Capacity
+          ),
+          Text(SortDate, "yyyymmdd") & Lower(Title),
+          SortOrder.Ascending
+      );
+    Theme: =PowerAppsTheme
