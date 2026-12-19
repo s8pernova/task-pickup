@@ -9,12 +9,12 @@ permissions:
     contents: read
 
 jobs:
-    validate:
+    links:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
 
-            - name: Check SharePoint JSON
-              run: |
-                  find sharepoint -type f -name '*.json' -print0 |
-                    xargs -0 -n1 -t jq -se 'length == 1 and (.[0] | type == "object")'
+            - name: Check links between files
+              uses: lycheeverse/lychee-action@v2
+              with:
+                  args: --offline --include-fragments --root-dir ${{ github.workspace }} --no-progress '**/*.md'
