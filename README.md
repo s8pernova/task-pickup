@@ -22,7 +22,7 @@ Task Pickup helps VT Engage Alternative Breaks participants find work across tri
 
 ### SharePoint lists
 
-Basically just the database. Trips, Tasks, and Signups live in the VT Engage Alternative Breaks site. Participants can only read them.
+The database. Trips, Tasks, and Signups live in the VT Engage Alternative Breaks site. Participants can only read them.
 
 ### Power Apps canvas app
 
