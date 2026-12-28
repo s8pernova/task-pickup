@@ -434,6 +434,7 @@ Screens:
                                     Height: =28
                                     HoverColor: =Self.Color
                                     HoverFill: =ColorFade(Self.Fill, -10%)
+                                    OnSelect: =Notify(TaskPickupSignup.Run(ThisItem.ID, "join").message)
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PressedFill: =ColorFade(Self.Fill, -20%)
