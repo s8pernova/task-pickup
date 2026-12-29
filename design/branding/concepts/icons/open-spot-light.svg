@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 112 112">
+  <title>Task Pickup - Open Spot</title>
+  <rect width="112" height="112" rx="24" fill="#0F6E8C" />
+  <path
+    d="M51 23A33.5 33.5 0 1 0 89 61"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="15"
+    stroke-linecap="round"
+  />
+  <circle fill="#8CC4D6" cx="80" cy="32" r="13.5" />
+</svg>
