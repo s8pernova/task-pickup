@@ -17,6 +17,7 @@ Task Pickup helps VT Engage Alternative Breaks participants find work across tri
 | Preview, publish, or restore a change              | [Manual deployment](docs/deployment.md)                    |
 | Change the signup flow                             | [Updating the flow](docs/deployment.md#updating-the-flow)  |
 | Save or restore a copy of the app                  | [Power Apps app](power-apps/README.md)                     |
+| Browse UI mockups and logo designs                 | [Mockups](design/mockups/) · [Branding](design/branding/)  |
 | Change a design decision                           | [Decision records](docs/adr/)                              |
 
 ## Tool stack
