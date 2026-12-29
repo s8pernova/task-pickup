@@ -1,0 +1,555 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "tpick_sharedsharepointonline_92989"
+        },
+        "api": {
+          "name": "shared_sharepointonline"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "description": "Please enter a number",
+                  "title": "TaskId",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "Action",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "number",
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Signup_key": {
+          "runAfter": {
+            "Caller_email": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@{triggerBody()?['number']}|@{outputs('Caller_email')}"
+        },
+        "Caller_email": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": "@toLower(triggerOutputs()?['headers']?['x-ms-user-email'])"
+        },
+        "Get_item": {
+          "runAfter": {
+            "Signup_key": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+              "table": "8a1ecc05-2040-4d42-881f-0bcea1bdc5ff",
+              "id": "@triggerBody()?['number']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItem"
+            },
+            "authentication": {
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+              "type": "Raw"
+            }
+          }
+        },
+        "My_signup": {
+          "runAfter": {
+            "Get_item": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+              "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+              "$filter": "SignupKey eq '@{outputs('Signup_key')}'"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "authentication": {
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+              "type": "Raw"
+            }
+          }
+        },
+        "Taken_spots": {
+          "runAfter": {
+            "My_signup": [
+              "Succeeded"
+            ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+              "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+              "$filter": "Task/Id eq @{triggerBody()?['number']} and Progress ne 'Withdrawn'"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "authentication": {
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+              "type": "Raw"
+            }
+          }
+        },
+        "My_progress": {
+          "runAfter": {
+            "Taken_spots": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@coalesce(first(body('My_signup')?['value'])?['Progress']?['Value'], 'None')"
+        },
+        "Problem": {
+          "runAfter": {
+            "My_progress": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(not(contains(createArray('join','withdraw','done'), triggerBody()?['text'])), 'Unknown action.', if(equals(triggerBody()?['text'], 'join'), if(contains(createArray('Claimed','Completed'), outputs('My_progress')), 'You are already signed up for this task.', if(not(equals(body('Get_item')?['Status']?['Value'], 'Open')), 'This task is not open.', if(less(coalesce(body('Get_item')?['DueDate'], '9999-12-31'), convertFromUtc(utcNow(), 'Eastern Standard Time', 'yyyy-MM-dd')), 'This task is past its due date.', if(greaterOrEquals(float(string(length(body('Taken_spots')?['value']))), float(string(coalesce(body('Get_item')?['Capacity'], 100000)))), 'This task is full.', '')))), if(equals(outputs('My_progress'), 'Claimed'), '', 'You do not have an active signup for this task.')))"
+        },
+        "New_progress": {
+          "runAfter": {
+            "Problem": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(triggerBody()?['text'], 'join'), 'Claimed', if(equals(triggerBody()?['text'], 'withdraw'), 'Withdrawn', 'Completed'))"
+        },
+        "Allowed": {
+          "runAfter": {
+            "New_progress": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@empty(outputs('Problem'))",
+                  "@true"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "First_signup": {
+              "runAfter": {},
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@empty(body('My_signup')?['value'])",
+                      "@true"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Create_item": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                      "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+                      "item/Task/Id": "@triggerBody()?['number']",
+                      "item/Participant/Claims": "@outputs('Caller_email')",
+                      "item/SignupKey": "@outputs('Signup_key')",
+                      "item/Progress/Value": "Claimed"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PostItem"
+                    },
+                    "authentication": {
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                      "type": "Raw"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Update_item": {
+                    "runAfter": {},
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                        "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+                        "id": "@first(body('My_signup')?['value'])?['ID']",
+                        "item/Task/Id": "@triggerBody()?['number']",
+                        "item/Participant/Claims": "@outputs('Caller_email')",
+                        "item/SignupKey": "@outputs('Signup_key')",
+                        "item/Progress/Value": "@outputs('New_progress')"
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                        "connectionName": "shared_sharepointonline",
+                        "operationId": "PatchItem"
+                      },
+                      "authentication": {
+                        "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                        "type": "Raw"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Check_last_spot": {
+              "runAfter": {
+                "First_signup": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@and(equals(triggerBody()?['text'], 'join'), not(equals(body('Get_item')?['Capacity'], null)))",
+                      "@true"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "My_saved_signup": {
+                  "runAfter": {},
+                  "type": "Compose",
+                  "inputs": "@coalesce(body('Create_item'), body('Update_item'))"
+                },
+                "Spots_after_saving": {
+                  "runAfter": {
+                    "My_saved_signup": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                      "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+                      "$filter": "Task/Id eq @{triggerBody()?['number']} and Progress ne 'Withdrawn'",
+                      "$orderby": "ID asc",
+                      "$top": 500
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetItems"
+                    },
+                    "authentication": {
+                      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                      "type": "Raw"
+                    }
+                  }
+                },
+                "Ahead_of_me": {
+                  "runAfter": {
+                    "Spots_after_saving": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@body('Spots_after_saving')?['value']",
+                    "where": "@and(not(equals(item()?['ID'], outputs('My_saved_signup')?['ID'])), or(equals(item()?['Progress']?['Value'], 'Completed'), less(item()?['Modified'], outputs('My_saved_signup')?['Modified']), and(equals(item()?['Modified'], outputs('My_saved_signup')?['Modified']), less(item()?['ID'], outputs('My_saved_signup')?['ID']))))"
+                  }
+                },
+                "Too_late": {
+                  "runAfter": {
+                    "Ahead_of_me": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@greaterOrEquals(float(string(length(body('Ahead_of_me')))), float(string(coalesce(body('Get_item')?['Capacity'], 100000))))"
+                },
+                "Give_back_spot": {
+                  "runAfter": {
+                    "Too_late": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "If",
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('Too_late')",
+                          "@true"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Withdraw_late_signup": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                          "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+                          "id": "@outputs('My_saved_signup')?['ID']",
+                          "item/Task/Id": "@triggerBody()?['number']",
+                          "item/Participant/Claims": "@outputs('Caller_email')",
+                          "item/SignupKey": "@outputs('Signup_key')",
+                          "item/Progress/Value": "Withdrawn"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PatchItem"
+                        },
+                        "authentication": {
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                          "type": "Raw"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Refresh_card": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "title": "Message",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "message": "@if(not(empty(outputs('Problem'))), outputs('Problem'), if(equals(outputs('Too_late'), true), 'Someone else just took the last spot.', concat(if(equals(triggerBody()?['text'], 'join'), 'You are in.', if(equals(triggerBody()?['text'], 'withdraw'), 'You have withdrawn.', 'Marked done.')), if(and(equals(actions('Refresh_card')?['status'], 'Succeeded'), not(contains(string(body('Update_participants')), '\"HasException\":true'))), '', ' The card could not be updated yet.'))))"
+            }
+          }
+        },
+        "Refresh_card": {
+          "runAfter": {
+            "Allowed": [
+              "Succeeded"
+            ]
+          },
+          "type": "Until",
+          "expression": "@equals(string(body('People')), string(body('People_now')))",
+          "limit": {
+            "count": 3,
+            "timeout": "PT1M"
+          },
+          "actions": {
+            "Current_signups": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                  "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+                  "$filter": "Task/Id eq @{triggerBody()?['number']} and Progress ne 'Withdrawn'",
+                  "$orderby": "ID asc",
+                  "$top": 500
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems"
+                },
+                "authentication": {
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                  "type": "Raw"
+                }
+              }
+            },
+            "People": {
+              "runAfter": {
+                "Current_signups": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Current_signups')?['value']",
+                "select": {
+                  "Key": "@item()?['Participant']?['Claims']"
+                }
+              }
+            },
+            "New_participants": {
+              "runAfter": {
+                "People": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": {
+                "formValues": [
+                  {
+                    "FieldName": "Participants",
+                    "FieldValue": "@{string(body('People'))}"
+                  }
+                ],
+                "bNewDocumentUpdate": false
+              }
+            },
+            "Update_participants": {
+              "runAfter": {
+                "New_participants": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                  "parameters/method": "POST",
+                  "parameters/uri": "_api/web/lists(guid'8a1ecc05-2040-4d42-881f-0bcea1bdc5ff')/items(@{triggerBody()?['number']})/validateUpdateListItem",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=nometadata",
+                    "Content-Type": "application/json;odata=nometadata"
+                  },
+                  "parameters/body": "@{string(outputs('New_participants'))}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest"
+                },
+                "authentication": {
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                  "type": "Raw"
+                }
+              }
+            },
+            "Signups_now": {
+              "runAfter": {
+                "Update_participants": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks",
+                  "table": "e47bbac8-017b-4965-96ea-4c88a3c61b63",
+                  "$filter": "Task/Id eq @{triggerBody()?['number']} and Progress ne 'Withdrawn'",
+                  "$orderby": "ID asc",
+                  "$top": 500
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetItems"
+                },
+                "authentication": {
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                  "type": "Raw"
+                }
+              }
+            },
+            "People_now": {
+              "runAfter": {
+                "Signups_now": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Signups_now')?['value']",
+                "select": {
+                  "Key": "@item()?['Participant']?['Claims']"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
