@@ -39,7 +39,7 @@ The app gives trips their colors in the order they were added, so there's no col
 | `Participants`     | Person         | Multiple, people only. Everyone with a spot      |
 
 > [!NOTE]
-> Fill in `Participants` by hand for now. [Power Automate](/power-automate/README.md) will update it from Signups later.
+> Don't edit `Participants` by hand. [Power Automate](/power-automate/README.md) rebuilds it from Signups each time someone joins, withdraws, or marks the task done, so anyone added by hand is removed.
 
 The card works out open spots from `Capacity` minus the number of participants. An Open task shows **Available** until it has no spots left, then **Full**. A task with no `Capacity` stays **Available** and shows no spot count.
 
