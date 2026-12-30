@@ -22,7 +22,7 @@ Decision details:
 - Remove **All**. When nothing is checked, the list shows every task.
 - **Has open spots** and **Mine** each narrow the list. Checking both shows only tasks that match both.
 - Date choices add together. Checking **Due this week** and **Dateless** shows tasks that match either one, since no task can be both. A day picked in the calendar is added the same way.
-- Search and the sidebar's program cycle, trip, and time filters still narrow whatever the buttons show.
+- Search and the sidebar's trip and time filters still narrow whatever the buttons show.
 - Keep the count on each button. It follows search and those sidebar filters, but not the other buttons, so the numbers don't change as people check them.
 - When nothing matches, show the empty state with **Clear filters**.
 - **Sort** stays a separate dropdown with one choice at a time, and **Due date** is the default. It orders the tasks the filters leave.
