@@ -14,21 +14,15 @@ Create columns with the exact names below. Renaming a list or column later only 
 
 ## Trips
 
-Create one item per trip per program cycle. Keep past trips for reference.
+Create one item per trip and reuse it each year.
 
-| Column         | Type       | Notes                                 |
-| -------------- | ---------- | ------------------------------------- |
-| `Title`        | Text       | Required, e.g. Dominican Republic     |
-| `ProgramCycle` | Choice     | Required, e.g. Spring 2027            |
-| `TripName`     | Calculated | e.g. Dominican Republic (Spring 2027) |
+| Column  | Type | Notes                      |
+| ------- | ---- | -------------------------- |
+| `Title` | Text | Required, e.g. DR (Winter) |
 
-`TripName` returns a single line of text. It tells apart trips with the same title:
+Give each trip its own title. If two trips go to the same place, add the season, such as DR (Winter) and DR (Summer).
 
-```text
-=IF([ProgramCycle]="",[Title],[Title]&" ("&[ProgramCycle]&")")
-```
-
-SharePoint can't block duplicate trips here, so check that the trip and cycle don't already exist before adding one.
+The app gives trips their colors in the order they were added, so there's no color column. Program-wide tasks always use maroon. Keep trips that aren't running this year, because deleting one changes the colors of trips added after it.
 
 ## Tasks
 
@@ -36,15 +30,13 @@ SharePoint can't block duplicate trips here, so check that the trip and cycle do
 | ------------------ | -------------- | ------------------------------------------------ |
 | `Title`            | Text           | Required, task name                              |
 | `Description`      | Multiline text | Plain text, including what counts as finished    |
-| `Trip`             | Lookup         | Trips `TripName`. Blank means program-wide       |
+| `Trip`             | Lookup         | Trips `Title`. Blank means program-wide          |
 | `TaskLocation`     | Text           | Where the work takes place                       |
 | `EstimatedMinutes` | Whole number   | Minimum 1                                        |
 | `DueDate`          | Date only      | Work deadline                                    |
 | `Capacity`         | Whole number   | Minimum 1, defaults to 1. Blank means no limit   |
 | `Status`           | Choice         | Draft (default), Open, Completed, Cancelled      |
 | `Participants`     | Person         | Multiple, people only. Everyone with a spot      |
-
-The program cycle comes from `TripName`, so don't add a separate column for it.
 
 > [!NOTE]
 > Fill in `Participants` by hand for now. [Power Automate](/power-automate/README.md) will update it from Signups later.
