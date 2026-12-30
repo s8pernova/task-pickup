@@ -18,6 +18,6 @@ Use the [gallery card](https://www.figma.com/design/1z88EOEgu3yly36MixMF3k/Task-
 
 Decision details:
 
-- Lead with the trip or explicit program-wide label and Available, Full, or Closed. Show the viewer's own signup separately.
+- Lead with the trip or explicit **Alt. Breaks** label and Available, Full, or Closed. Show the viewer's own signup separately.
 - Follow with title, description, work location, duration, deadline, and open spots. Omit empty fields and allow long titles to wrap.
 - End with a capped stack of participants and vacant spots beside View task. Keep the count readable and make names available without hover. See the [card requirements](../requirements.md#task-gallery) for details.

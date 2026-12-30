@@ -22,7 +22,7 @@ Create one item per trip and reuse it each year.
 
 Give each trip its own title. If two trips go to the same place, add the season, such as DR (Winter) and DR (Summer).
 
-The app gives trips their colors in the order they were added, so there's no color column. Program-wide tasks always use maroon. Keep trips that aren't running this year, because deleting one changes the colors of trips added after it.
+The app gives trips their colors in the order they were added, so there's no color column. Alt. Breaks tasks (no trip) always use maroon. Keep trips that aren't running this year, because deleting one changes the colors of trips added after it.
 
 ## Tasks
 
@@ -30,7 +30,7 @@ The app gives trips their colors in the order they were added, so there's no col
 | ------------------ | -------------- | ------------------------------------------------ |
 | `Title`            | Text           | Required, task name                              |
 | `Description`      | Multiline text | Plain text, including what counts as finished    |
-| `Trip`             | Lookup         | Trips `Title`. Blank means program-wide          |
+| `Trip`             | Lookup         | Trips `Title`. Blank means Alt. Breaks (no trip) |
 | `TaskLocation`     | Text           | Where the work takes place                       |
 | `EstimatedMinutes` | Whole number   | Minimum 1                                        |
 | `DueDate`          | Date only      | Work deadline                                    |
