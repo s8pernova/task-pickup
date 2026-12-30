@@ -11,6 +11,7 @@ Screens:
     Properties:
       Fill: =ColorWhite
       LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: =Refresh('Task Pickup - Tasks'); Set(varLoaded, true)
     Children:
       - PageRow:
           Control: GroupContainer@1.5.0
@@ -124,6 +125,7 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="Previous month"
                                           Color: =ColorInk2
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =24
                                           Icon: =Icon.ChevronLeft
                                           OnSelect: =Set(varMonth, Date(Year(ViewMonth), Month(ViewMonth) - 1, 1))
@@ -141,6 +143,7 @@ Screens:
                                         Properties:
                                           AccessibleLabel: ="Next month"
                                           Color: =ColorInk2
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =24
                                           Icon: =Icon.ChevronRight
                                           OnSelect: =Set(varMonth, Date(Year(ViewMonth), Month(ViewMonth) + 1, 1))
@@ -158,6 +161,7 @@ Screens:
                                         Variant: Vertical
                                         Properties:
                                           AccessibleLabel: ="Days of the week"
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =16
                                           Items: |-
                                             =ForAll(Sequence(7), {Col: Value - 1, Letter: Mid("SMTWTFS", Value, 1)})
@@ -188,6 +192,7 @@ Screens:
                                         Variant: Vertical
                                         Properties:
                                           AccessibleLabel: ="Tasks due each day"
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =6 * Self.TemplateHeight
                                           Items: =CalendarDays
                                           ShowScrollbar: =false
@@ -217,6 +222,7 @@ Screens:
                                                       ThisItem.CalDay = Today(), ColorWhite,
                                                       ColorHeat0
                                                   )
+                                                FocusedBorderThickness: =Self.BorderThickness
                                                 Height: =DaySize
                                                 HoverBorderColor: =ColorInk
                                                 HoverColor: =Self.Color
@@ -257,61 +263,14 @@ Screens:
                                           Text: ="Fewer"
                                           Width: =38
                                           Y: =CalendarGallery.Y + CalendarGallery.Height
-                                    - Heat0:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: ManualLayout
+                                    - HeatLegend:
+                                        Control: Image@2.2.3
                                         Properties:
-                                          DropShadow: =DropShadow.None
-                                          Fill: =ColorHeat0
+                                          AccessibleLabel: ="From fewer to more tasks due"
                                           Height: =10
-                                          RadiusBottomLeft: =2
-                                          RadiusBottomRight: =2
-                                          RadiusTopLeft: =2
-                                          RadiusTopRight: =2
-                                          Width: =10
+                                          Image: ="data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' width='52' height='10'><rect width='10' height='10' rx='2' fill='#EEF2F5'/><rect x='14' width='10' height='10' rx='2' fill='#CFE6EE'/><rect x='28' width='10' height='10' rx='2' fill='#8CC4D6'/><rect x='42' width='10' height='10' rx='2' fill='#3F97B3'/></svg>")
+                                          Width: =52
                                           X: =LegendFewer.X + LegendFewer.Width
-                                          Y: =LegendFewer.Y + 3
-                                    - Heat1:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: ManualLayout
-                                        Properties:
-                                          DropShadow: =DropShadow.None
-                                          Fill: =ColorHeat1
-                                          Height: =10
-                                          RadiusBottomLeft: =2
-                                          RadiusBottomRight: =2
-                                          RadiusTopLeft: =2
-                                          RadiusTopRight: =2
-                                          Width: =10
-                                          X: =Heat0.X + Heat0.Width + 4
-                                          Y: =LegendFewer.Y + 3
-                                    - Heat2:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: ManualLayout
-                                        Properties:
-                                          DropShadow: =DropShadow.None
-                                          Fill: =ColorHeat2
-                                          Height: =10
-                                          RadiusBottomLeft: =2
-                                          RadiusBottomRight: =2
-                                          RadiusTopLeft: =2
-                                          RadiusTopRight: =2
-                                          Width: =10
-                                          X: =Heat1.X + Heat1.Width + 4
-                                          Y: =LegendFewer.Y + 3
-                                    - Heat3:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: ManualLayout
-                                        Properties:
-                                          DropShadow: =DropShadow.None
-                                          Fill: =ColorHeat3
-                                          Height: =10
-                                          RadiusBottomLeft: =2
-                                          RadiusBottomRight: =2
-                                          RadiusTopLeft: =2
-                                          RadiusTopRight: =2
-                                          Width: =10
-                                          X: =Heat2.X + Heat2.Width + 4
                                           Y: =LegendFewer.Y + 3
                                     - LegendMore:
                                         Control: Label@2.5.1
@@ -325,7 +284,7 @@ Screens:
                                           Size: =SizeCaption
                                           Text: ="More due"
                                           Width: =70
-                                          X: =Heat3.X + Heat3.Width + 4
+                                          X: =HeatLegend.X + HeatLegend.Width + 4
                                           Y: =LegendFewer.Y
                                     - CalendarHint:
                                         Control: Label@2.5.1
@@ -386,6 +345,7 @@ Screens:
                                         Variant: Vertical
                                         Properties:
                                           AccessibleLabel: ="Trips and how many tasks each has"
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =Min(CountRows(TripRows), If(varAllTrips, 99, 4)) * Self.TemplateHeight
                                           Items: =FirstN(TripRows, If(varAllTrips, 99, 4))
                                           ShowScrollbar: =false
@@ -467,8 +427,7 @@ Screens:
                                                 BorderThickness: =0
                                                 Color: =RGBA(0, 0, 0, 0)
                                                 Fill: =RGBA(0, 0, 0, 0)
-                                                FocusedBorderColor: =ColorSelected
-                                                FocusedBorderThickness: =2
+                                                FocusedBorderThickness: =Self.BorderThickness
                                                 Height: =38
                                                 HoverColor: =RGBA(0, 0, 0, 0)
                                                 HoverFill: =RGBA(20, 32, 43, 0.05)
@@ -500,8 +459,7 @@ Screens:
                                           BorderThickness: =0
                                           Color: =ColorAccent
                                           Fill: =RGBA(0, 0, 0, 0)
-                                          FocusedBorderColor: =ColorSelected
-                                          FocusedBorderThickness: =2
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =24
                                           HoverColor: =ColorSelected
                                           HoverFill: =RGBA(0, 0, 0, 0)
@@ -513,7 +471,7 @@ Screens:
                                           PressedColor: =ColorSelected
                                           PressedFill: =RGBA(0, 0, 0, 0)
                                           Size: =SizeCaption
-                                          Text: =If(varAllTrips, "Show fewer", "Show all " & CountRows(TripRows) & " trips")
+                                          Text: =If(varAllTrips, "Show fewer", "Show all " & CountRows(TripRows) - 1 & " trips")
                                           Visible: =CountRows(TripRows) > 4
                                           Width: =120
                                           Y: =TripGallery.Y + TripGallery.Height - 4
@@ -575,6 +533,7 @@ Screens:
                                   Variant: Vertical
                                   Properties:
                                     AccessibleLabel: ="Time you have"
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =Self.TemplateHeight
                                     Items: |-
                                       =Table(
@@ -598,6 +557,7 @@ Screens:
                                           BorderThickness: =0
                                           Color: =If(ThisItem.Minutes = Coalesce(varMinutes, 0), ColorWhite, ColorInk2)
                                           Fill: =If(ThisItem.Minutes = Coalesce(varMinutes, 0), ColorSelected, ColorWhite)
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =Parent.TemplateHeight
                                           HoverColor: =Self.Color
                                           HoverFill: =If(ThisItem.Minutes = Coalesce(varMinutes, 0), ColorSelected, ColorCanvas)
@@ -673,6 +633,7 @@ Screens:
                                           BorderThickness: =0
                                           Color: =ColorAccent
                                           Fill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =Self.BorderThickness
                                           Height: =28
                                           HoverColor: =ColorSelected
                                           HoverFill: =RGBA(0, 0, 0, 0)
@@ -787,6 +748,7 @@ Screens:
                                     AccessibleLabel: ="Task facts"
                                     AlignInContainer: =AlignInContainer.Start
                                     FillPortions: =0
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =RoundUp(CountRows(TaskFacts) / 2, 0) * Self.TemplateHeight + 4
                                     Items: =TaskFacts
                                     LayoutMinWidth: =0
@@ -901,55 +863,26 @@ Screens:
                                     PaddingTop: =16
                                     Width: =Sidebar.Width - 2 * Sidebar.PaddingLeft
                                   Children:
-                                    - PostedByCircle:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
+                                    - PostedByPicture:
+                                        Control: Image@2.2.3
                                         Properties:
+                                          AccessibleLabel: =FullName(SelectedTask.'Created By'.DisplayName)
                                           AlignInContainer: =AlignInContainer.Center
-                                          DropShadow: =DropShadow.None
-                                          Fill: =Index(AvatarColors, Mod(Len(FullName(SelectedTask.'Created By'.DisplayName)), 4) + 1).Value
-                                          FillPortions: =0
                                           Height: =26
-                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          Image: |-
+                                            =With(
+                                                {photo: LookUp(PhotoList, PersonEmail = Lower(SelectedTask.'Created By'.Email), Photo)},
+                                                If(!IsBlank(photo), photo, InitialsCircle(FullName(SelectedTask.'Created By'.DisplayName)))
+                                            )
+                                          ImagePosition: =ImagePosition.Fill
                                           LayoutMinHeight: =0
                                           LayoutMinWidth: =0
                                           RadiusBottomLeft: =13
                                           RadiusBottomRight: =13
                                           RadiusTopLeft: =13
                                           RadiusTopRight: =13
+                                          Tooltip: =Self.AccessibleLabel
                                           Width: =26
-                                        Children:
-                                          - PostedByInitials:
-                                              Control: Label@2.5.1
-                                              Properties:
-                                                Align: =Align.Center
-                                                Color: =ColorWhite
-                                                FillPortions: =1
-                                                FontWeight: =FontWeight.Bold
-                                                Height: =26
-                                                LayoutMinWidth: =0
-                                                PaddingBottom: =0
-                                                PaddingLeft: =0
-                                                PaddingRight: =0
-                                                PaddingTop: =0
-                                                Size: =7.5
-                                                Text: =NameInitials(FullName(SelectedTask.'Created By'.DisplayName))
-                                                Visible: =!PostedByPhoto.Visible
-                                          - PostedByPhoto:
-                                              Control: Image@2.2.3
-                                              Properties:
-                                                AccessibleLabel: =FullName(SelectedTask.'Created By'.DisplayName)
-                                                Height: =26
-                                                Image: =LookUp(PhotoList, PersonEmail = Lower(SelectedTask.'Created By'.Email), Photo)
-                                                ImagePosition: =ImagePosition.Fill
-                                                LayoutMinHeight: =0
-                                                LayoutMinWidth: =0
-                                                RadiusBottomLeft: =13
-                                                RadiusBottomRight: =13
-                                                RadiusTopLeft: =13
-                                                RadiusTopRight: =13
-                                                Visible: =!IsBlank(Self.Image)
-                                                Width: =26
                                     - PostedBy:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1022,8 +955,8 @@ Screens:
                                           Size: =SizeOverline
                                           Text: |-
                                             =If(
-                                                IsBlank(SelectedTask.Capacity), "",
                                                 SelectedTask.IsFull, "ALL SPOTS TAKEN",
+                                                IsBlank(SelectedTask.OpenSpots), "",   // no limit, or overdue
                                                 SelectedTask.OpenSpots = 1, "1 SPOT OPEN",
                                                 SelectedTask.OpenSpots & " SPOTS OPEN"
                                             )
@@ -1034,14 +967,15 @@ Screens:
                                     AccessibleLabel: ="People on this task"
                                     AlignInContainer: =AlignInContainer.Start
                                     FillPortions: =0
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =(Coalesce(SelectedTask.PeopleCount, 0) + Min(3, Coalesce(SelectedTask.OpenSpots, 0))) * Self.TemplateHeight
                                     Items: |-
                                       =Filter(
                                           Ungroup(
                                               Table(
                                                   // You first, then everyone else, then up to three open spots
-                                                  {Rows: ForAll(Filter(SelectedTask.Participants, Lower(Email) = MyEmail), {Kind: "me", Name: FullName(DisplayName), PersonKey: Lower(Email)})},
-                                                  {Rows: ForAll(Filter(SelectedTask.Participants, Lower(Email) <> MyEmail), {Kind: "person", Name: FullName(DisplayName), PersonKey: Lower(Email)})},
+                                                  {Rows: ForAll(Filter(SelectedTask.Participants, IsMe(Email)), {Kind: "me", Name: FullName(DisplayName), PersonKey: Lower(Email)})},
+                                                  {Rows: ForAll(Filter(SelectedTask.Participants, !IsMe(Email)), {Kind: "person", Name: FullName(DisplayName), PersonKey: Lower(Email)})},
                                                   {Rows: ForAll(Sequence(Min(3, Coalesce(SelectedTask.OpenSpots, 0))), {Kind: "open", Name: "Open spot", PersonKey: ""})}
                                               ),
                                               Rows
@@ -1056,35 +990,26 @@ Screens:
                                     Visible: =SelectedTask.PeopleCount > 0 || SelectedTask.OpenSpots > 0
                                     Width: =Sidebar.Width - 2 * Sidebar.PaddingLeft
                                   Children:
-                                    - PersonCircle:
-                                        Control: GroupContainer@1.5.0
-                                        Variant: AutoLayout
+                                    - PersonPicture:
+                                        Control: Image@2.2.3
                                         Properties:
-                                          BorderColor: =ColorMuted
-                                          BorderStyle: =BorderStyle.Dashed
-                                          BorderThickness: =If(ThisItem.Kind = "open", 1.5, 0)
-                                          DropShadow: =DropShadow.None
-                                          Fill: =If(ThisItem.Kind = "open", ColorWhite, Index(AvatarColors, Mod(Len(ThisItem.Name), 4) + 1).Value)
+                                          AccessibleLabel: =ThisItem.Name
                                           Height: =32
-                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          Image: |-
+                                            =With(
+                                                {photo: LookUp(PhotoList, PersonEmail = ThisItem.PersonKey, Photo)},
+                                                If(
+                                                    !IsBlank(photo), photo,
+                                                    ThisItem.Kind = "open", "data:image/svg+xml;utf8," & EncodeUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15.25' fill='#FFFFFF' stroke='#66737F' stroke-width='1.5' stroke-dasharray='3 2'/></svg>"),
+                                                    InitialsCircle(ThisItem.Name)
+                                                )
+                                            )
+                                          ImagePosition: =ImagePosition.Fill
                                           RadiusBottomLeft: =16
                                           RadiusBottomRight: =16
                                           RadiusTopLeft: =16
                                           RadiusTopRight: =16
-                                          Width: =32
-                                    - PersonInitials:
-                                        Control: Label@2.5.1
-                                        Properties:
-                                          Align: =Align.Center
-                                          Color: =ColorWhite
-                                          FontWeight: =FontWeight.Semibold
-                                          Height: =32
-                                          PaddingBottom: =0
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          PaddingTop: =0
-                                          Size: =SizeCaption
-                                          Text: =If(ThisItem.Kind = "open", "", NameInitials(ThisItem.Name))
+                                          Tooltip: =If(ThisItem.Kind = "open", "", ThisItem.Name)
                                           Width: =32
                                     - PersonName:
                                         Control: Label@2.5.1
@@ -1101,19 +1026,6 @@ Screens:
                                           Width: =Parent.TemplateWidth - Self.X
                                           Wrap: =false
                                           X: =42
-                                    - PersonPhoto:
-                                        Control: Image@2.2.3
-                                        Properties:
-                                          AccessibleLabel: =ThisItem.Name
-                                          Height: =32
-                                          Image: =LookUp(PhotoList, PersonEmail = ThisItem.PersonKey, Photo)
-                                          ImagePosition: =ImagePosition.Fill
-                                          RadiusBottomLeft: =16
-                                          RadiusBottomRight: =16
-                                          RadiusTopLeft: =16
-                                          RadiusTopRight: =16
-                                          Visible: =!IsBlank(Self.Image)
-                                          Width: =32
                         - ActionsRule:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1153,6 +1065,7 @@ Screens:
                                     DisplayMode: =If(varBusy > 0 || (SelectedTask.IsFull && !SelectedTask.IsMine), DisplayMode.Disabled, DisplayMode.Edit)
                                     Fill: =If(SelectedTask.IsMine, ColorPositiveSoft, SelectedTask.IsFull, ColorWhite, ColorAccent)
                                     FillPortions: =1
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     HoverColor: =Self.Color
                                     HoverFill: =ColorFade(Self.Fill, -10%)
                                     LayoutMinWidth: =0
@@ -1197,6 +1110,7 @@ Screens:
                                     DisabledFill: =ColorWhite
                                     DisplayMode: =If(varBusy > 0, DisplayMode.Disabled, DisplayMode.Edit)
                                     Fill: =ColorWhite
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     HoverBorderColor: =ColorLine
                                     HoverColor: =ColorInk
                                     HoverFill: =ColorCanvas
@@ -1268,6 +1182,8 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =ColorLine
+                              BorderThickness: =1
                               DropShadow: =DropShadow.None
                               Fill: =ColorCanvas
                               FillPortions: =0
@@ -1291,21 +1207,19 @@ Screens:
                                     PaddingRight: =2
                                     PaddingTop: =2
                                     Width: =15
-                                    X: =12
-                                    Y: =(Parent.Height - Self.Height) / 2
+                                    X: =12 - Parent.BorderThickness
+                                    Y: =(Parent.Height - Self.Height) / 2 - Parent.BorderThickness
                               - SearchBox:
                                   Control: Classic/TextInput@2.3.2
                                   Properties:
                                     AccessibleLabel: ="Search tasks or people"
-                                    BorderColor: =ColorLine
-                                    BorderThickness: =1
+                                    BorderThickness: =0
                                     Color: =ColorInk
                                     Default: =""
                                     DelayOutput: =true
                                     Fill: =RGBA(0, 0, 0, 0)
-                                    FocusedBorderColor: =ColorAccent
-                                    FocusedBorderThickness: =2
-                                    Height: =Parent.Height
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =Parent.Height - 2 * Parent.BorderThickness
                                     HintText: ="Search tasks or people"
                                     HoverColor: =ColorInk
                                     HoverFill: =RGBA(0, 0, 0, 0)
@@ -1319,12 +1233,13 @@ Screens:
                                     RadiusTopLeft: =RadiusMedium
                                     RadiusTopRight: =RadiusMedium
                                     Size: =SizeBody
-                                    Width: =Parent.Width
+                                    Width: =Parent.Width - 2 * Parent.BorderThickness
                               - SearchClear:
                                   Control: Classic/Icon@2.5.0
                                   Properties:
                                     AccessibleLabel: ="Clear search"
                                     Color: =ColorInk2
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =28
                                     HoverColor: =ColorInk
                                     Icon: =Icon.Cancel
@@ -1337,53 +1252,28 @@ Screens:
                                     Tooltip: ="Clear search"
                                     Visible: =!IsBlank(SearchBox.Text)
                                     Width: =28
-                                    X: =Parent.Width - 33
-                                    Y: =(Parent.Height - Self.Height) / 2
-                        - AccountPicture:
-                            Control: GroupContainer@1.5.0
-                            Variant: ManualLayout
+                                    X: =Parent.Width - 33 - Parent.BorderThickness
+                                    Y: =(Parent.Height - Self.Height) / 2 - Parent.BorderThickness
+                        - AccountCircle:
+                            Control: Image@2.2.3
                             Properties:
+                              AccessibleLabel: =FullName(User().FullName)
                               AlignInContainer: =AlignInContainer.Center
-                              DropShadow: =DropShadow.None
-                              Fill: =ColorAccent
-                              FillPortions: =0
                               Height: =32
+                              Image: |-
+                                =With(
+                                    {photo: LookUp(PhotoList, PersonEmail = MyEmail, Photo)},
+                                    If(!IsBlank(photo), photo, LetterCircle(NameInitials(FullName(User().FullName)), "#0F6E8C", "#FFFFFF"))
+                                )
+                              ImagePosition: =ImagePosition.Fill
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
                               RadiusBottomLeft: =16
                               RadiusBottomRight: =16
                               RadiusTopLeft: =16
                               RadiusTopRight: =16
+                              Tooltip: =Self.AccessibleLabel
                               Width: =32
-                            Children:
-                              - AccountLetters:
-                                  Control: Label@2.5.1
-                                  Properties:
-                                    Align: =Align.Center
-                                    Color: =ColorWhite
-                                    FontWeight: =FontWeight.Semibold
-                                    Height: =Parent.Height
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    PaddingTop: =0
-                                    Size: =SizeCaption
-                                    Text: =NameInitials(FullName(User().FullName))
-                                    Width: =Parent.Width
-                              - AccountPhoto:
-                                  Control: Image@2.2.3
-                                  Properties:
-                                    AccessibleLabel: =FullName(User().FullName)
-                                    Height: =Parent.Height
-                                    Image: =LookUp(PhotoList, PersonEmail = MyEmail, Photo)
-                                    ImagePosition: =ImagePosition.Fill
-                                    RadiusBottomLeft: =16
-                                    RadiusBottomRight: =16
-                                    RadiusTopLeft: =16
-                                    RadiusTopRight: =16
-                                    Tooltip: =FullName(User().FullName)
-                                    Visible: =!IsBlank(Self.Image)
-                                    Width: =Parent.Width
                   - TaskShell:
                       Control: GroupContainer@1.5.0
                       Variant: AutoLayout
@@ -1393,16 +1283,316 @@ Screens:
                         DropShadow: =DropShadow.None
                         Fill: =ColorCanvas
                         LayoutDirection: =LayoutDirection.Vertical
-                        LayoutGap: =16
+                        LayoutGap: =12
                         LayoutOverflowY: =LayoutOverflow.Scroll
                         PaddingLeft: =Max(16, (Self.Width - 1240) / 2)
                         PaddingRight: =Max(16, (Self.Width - 1240) / 2)
-                        PaddingTop: =20
+                        PaddingTop: =15
                         RadiusBottomLeft: =RadiusShell
                         RadiusBottomRight: =RadiusShell
                         RadiusTopLeft: =RadiusShell
                         RadiusTopRight: =RadiusShell
                       Children:
+                        - FilterRow:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =30
+                              LayoutMinHeight: =0
+                              Visible: =!NothingMatches
+                            Children:
+                              - FilterOpenBox:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: =If(varOpen, "On", "Off")
+                                    Height: =30
+                                    Image: =FilterBox(Self.Width, varOpen)
+                                    Width: =137 + 7 * Len(Text(FilterCounts.OpenCount))
+                                    X: =8
+                              - FilterOpenCount:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =If(varOpen, ColorHeat1, ColorMuted)
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: =Text(FilterCounts.OpenCount)
+                                    Width: =FilterOpenBox.X + FilterOpenBox.Width - Self.X - 4
+                                    Wrap: =false
+                                    X: =FilterOpenBox.X + 126
+                              - FilterOpenButton:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderThickness: =0
+                                    Color: =If(varOpen, ColorWhite, ColorInk)
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =30
+                                    HoverColor: =Self.Color
+                                    HoverFill: =RGBA(20, 32, 43, 0.05)
+                                    OnSelect: =Set(varOpen, !varOpen)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =31
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedFill: =RGBA(20, 32, 43, 0.1)
+                                    RadiusBottomLeft: =RadiusMedium
+                                    RadiusBottomRight: =RadiusMedium
+                                    RadiusTopLeft: =RadiusMedium
+                                    RadiusTopRight: =RadiusMedium
+                                    Size: =SizeCaption
+                                    Text: ="Has open spots"
+                                    Width: =FilterOpenBox.Width
+                                    X: =FilterOpenBox.X
+                              - FilterWeekBox:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: =If(varWeek, "On", "Off")
+                                    Height: =30
+                                    Image: =FilterBox(Self.Width, varWeek)
+                                    Width: =130 + 7 * Len(Text(FilterCounts.WeekCount))
+                                    X: =FilterOpenBox.X + FilterOpenBox.Width + 8
+                              - FilterWeekCount:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =If(varWeek, ColorHeat1, ColorMuted)
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: =Text(FilterCounts.WeekCount)
+                                    Width: =FilterWeekBox.X + FilterWeekBox.Width - Self.X - 4
+                                    Wrap: =false
+                                    X: =FilterWeekBox.X + 119
+                              - FilterWeekButton:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderThickness: =0
+                                    Color: =If(varWeek, ColorWhite, ColorInk)
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =30
+                                    HoverColor: =Self.Color
+                                    HoverFill: =RGBA(20, 32, 43, 0.05)
+                                    OnSelect: =Set(varWeek, !varWeek)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =31
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedFill: =RGBA(20, 32, 43, 0.1)
+                                    RadiusBottomLeft: =RadiusMedium
+                                    RadiusBottomRight: =RadiusMedium
+                                    RadiusTopLeft: =RadiusMedium
+                                    RadiusTopRight: =RadiusMedium
+                                    Size: =SizeCaption
+                                    Text: ="Due this week"
+                                    Width: =FilterWeekBox.Width
+                                    X: =FilterWeekBox.X
+                              - FilterDatelessBox:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: =If(varDateless, "On", "Off")
+                                    Height: =30
+                                    Image: =FilterBox(Self.Width, varDateless)
+                                    Width: =98 + 7 * Len(Text(FilterCounts.DatelessCount))
+                                    X: =FilterWeekBox.X + FilterWeekBox.Width + 8
+                              - FilterDatelessCount:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =If(varDateless, ColorHeat1, ColorMuted)
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: =Text(FilterCounts.DatelessCount)
+                                    Width: =FilterDatelessBox.X + FilterDatelessBox.Width - Self.X - 4
+                                    Wrap: =false
+                                    X: =FilterDatelessBox.X + 87
+                              - FilterDatelessButton:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderThickness: =0
+                                    Color: =If(varDateless, ColorWhite, ColorInk)
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =30
+                                    HoverColor: =Self.Color
+                                    HoverFill: =RGBA(20, 32, 43, 0.05)
+                                    OnSelect: =Set(varDateless, !varDateless)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =31
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedFill: =RGBA(20, 32, 43, 0.1)
+                                    RadiusBottomLeft: =RadiusMedium
+                                    RadiusBottomRight: =RadiusMedium
+                                    RadiusTopLeft: =RadiusMedium
+                                    RadiusTopRight: =RadiusMedium
+                                    Size: =SizeCaption
+                                    Text: ="Dateless"
+                                    Width: =FilterDatelessBox.Width
+                                    X: =FilterDatelessBox.X
+                              - FilterMineBox:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: =If(varMine, "On", "Off")
+                                    Height: =30
+                                    Image: =FilterBox(Self.Width, varMine)
+                                    Width: =77 + 7 * Len(Text(FilterCounts.MineCount))
+                                    X: =FilterDatelessBox.X + FilterDatelessBox.Width + 8
+                              - FilterMineCount:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =If(varMine, ColorHeat1, ColorMuted)
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: =Text(FilterCounts.MineCount)
+                                    Width: =FilterMineBox.X + FilterMineBox.Width - Self.X - 4
+                                    Wrap: =false
+                                    X: =FilterMineBox.X + 66
+                              - FilterMineButton:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderThickness: =0
+                                    Color: =If(varMine, ColorWhite, ColorInk)
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =30
+                                    HoverColor: =Self.Color
+                                    HoverFill: =RGBA(20, 32, 43, 0.05)
+                                    OnSelect: =Set(varMine, !varMine)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =31
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedFill: =RGBA(20, 32, 43, 0.1)
+                                    RadiusBottomLeft: =RadiusMedium
+                                    RadiusBottomRight: =RadiusMedium
+                                    RadiusTopLeft: =RadiusMedium
+                                    RadiusTopRight: =RadiusMedium
+                                    Size: =SizeCaption
+                                    Text: ="Mine"
+                                    Width: =FilterMineBox.Width
+                                    X: =FilterMineBox.X
+                              - FilterClear:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderThickness: =0
+                                    Color: =ColorAccent
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =30
+                                    HoverColor: =ColorSelected
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    OnSelect: |-
+                                      =Set(varDay, Blank());
+                                      Set(varMinutes, 0);
+                                      Set(varOpen, false);
+                                      Set(varWeek, false);
+                                      Set(varDateless, false);
+                                      Set(varMine, false);
+                                      Clear(colTrips);
+                                      Reset(SearchBox)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedColor: =ColorSelected
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Size: =SizeCaption
+                                    Text: ="Clear filters"
+                                    Visible: =HasFilters
+                                    Width: =80
+                                    X: =If(IsBlank(varDay), FilterMineBox.X + FilterMineBox.Width, FilterDay.X + FilterDay.Width) + 8
+                              - SortLabel:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =ColorMuted
+                                    Height: =30
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =SizeCaption
+                                    Text: ="Sort:"
+                                    Width: =40
+                                    X: =SortMenu.X - Self.Width
+                              - SortMenu:
+                                  Control: Classic/DropDown@2.3.1
+                                  Properties:
+                                    AccessibleLabel: ="Sort tasks by"
+                                    BorderThickness: =0
+                                    ChevronBackground: =RGBA(0, 0, 0, 0)
+                                    ChevronFill: =ColorInk
+                                    ChevronHoverBackground: =RGBA(0, 0, 0, 0)
+                                    ChevronHoverFill: =ColorInk
+                                    Color: =ColorInk
+                                    Default: ="Due date"
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =30
+                                    HoverColor: =ColorInk
+                                    HoverFill: =RGBA(20, 32, 43, 0.05)
+                                    Items: =["Due date", "Open spots", "Effort"]
+                                    Items.Value: =Value
+                                    PaddingBottom: =0
+                                    PaddingLeft: =4
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedColor: =ColorInk
+                                    PressedFill: =RGBA(20, 32, 43, 0.1)
+                                    SelectionColor: =ColorWhite
+                                    SelectionFill: =ColorSelected
+                                    Size: =SizeCaption
+                                    Width: =96
+                                    X: =Parent.Width - Self.Width - 8
+                              - FilterDay:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderThickness: =0
+                                    Color: =ColorAccent
+                                    Fill: =ColorAccentSoft
+                                    FocusedBorderThickness: =Self.BorderThickness
+                                    Height: =30
+                                    HoverColor: =ColorSelected
+                                    HoverFill: =ColorHeat1
+                                    OnSelect: =Set(varDay, Blank())
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedColor: =ColorSelected
+                                    PressedFill: =ColorHeat1
+                                    RadiusBottomLeft: =RadiusMedium
+                                    RadiusBottomRight: =RadiusMedium
+                                    RadiusTopLeft: =RadiusMedium
+                                    RadiusTopRight: =RadiusMedium
+                                    Size: =SizeCaption
+                                    Text: =Text(varDay, "mmm d") & "  ✕"
+                                    Tooltip: ="Clear this day"
+                                    Visible: =!IsBlank(varDay)
+                                    Width: =82
+                                    X: =FilterMineBox.X + FilterMineBox.Width + 8
                         - EmptyState:
                             Control: GroupContainer@1.5.0
                             Variant: AutoLayout
@@ -1459,7 +1649,7 @@ Screens:
                                     PaddingTop: =0
                                     Role: =TextRole.Heading2
                                     Size: =SizeHeading
-                                    Text: =If(IsEmpty(SearchWords), "No tasks match these filters", "No tasks match “" & Trim(SearchBox.Text) & "”")
+                                    Text: =If(IsEmpty(OpenTasks), "No open tasks right now", IsEmpty(SearchWords), "No tasks match these filters", "No tasks match “" & Trim(SearchBox.Text) & "”")
                                     Width: =600
                                     Wrap: =false
                               - EmptyText:
@@ -1474,8 +1664,11 @@ Screens:
                                     PaddingTop: =0
                                     Size: =SizeBody
                                     Text: |-
-                                      =If(IsEmpty(SearchWords), "Clear the filters to see ", "Check the spelling, or clear the filters to see ") &
-                                      If(CountRows(OpenTasks) = 1, "1 task.", "all " & CountRows(OpenTasks) & " tasks.")
+                                      =If(
+                                          IsEmpty(OpenTasks), "New tasks will show up here.",
+                                          If(IsEmpty(SearchWords), "Clear the filters to see ", "Check the spelling, or clear the filters to see ") &
+                                              If(CountRows(OpenTasks) = 1, "1 task.", "all " & CountRows(OpenTasks) & " tasks.")
+                                      )
                                     Width: =400
                               - EmptyClear:
                                   Control: Classic/Button@2.2.0
@@ -1485,6 +1678,7 @@ Screens:
                                     BorderThickness: =1
                                     Color: =ColorInk
                                     Fill: =ColorWhite
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =30
                                     HoverBorderColor: =ColorLine
                                     HoverColor: =ColorInk
@@ -1493,6 +1687,9 @@ Screens:
                                     OnSelect: |-
                                       =Set(varDay, Blank());
                                       Set(varMinutes, 0);
+                                      Set(varOpen, false);
+                                      Set(varWeek, false);
+                                      Set(varDateless, false);
                                       Set(varMine, false);
                                       Clear(colTrips);
                                       Reset(SearchBox)
@@ -1509,12 +1706,16 @@ Screens:
                                     RadiusTopRight: =RadiusMedium
                                     Size: =SizeCaption
                                     Text: ="Clear filters"
+                                    Visible: =!IsEmpty(OpenTasks)
                                     Width: =93
                         - TaskGallery:
                             Control: Gallery@2.15.0
                             Variant: Vertical
                             Properties:
+                              AccessibleLabel: ="Tasks"
+                              FocusedBorderThickness: =Self.BorderThickness
                               Items: =ShownTasks
+                              TabIndex: =0
                               TemplatePadding: =0
                               TemplateSize: =203
                               Visible: =!NothingMatches
@@ -1536,12 +1737,13 @@ Screens:
                                     RadiusTopRight: =RadiusLarge
                                     Width: =Parent.TemplateWidth - 16
                                     X: =8
+                                    Y: =4
                               - DateTile:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
                                   Properties:
                                     DropShadow: =DropShadow.None
-                                    Fill: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorCanvas, ColorAccentSoft)
+                                    Fill: =If((ThisItem.IsFull && !ThisItem.IsMine) || ThisItem.IsDone, ColorCanvas, ColorAccentSoft)
                                     Height: =44
                                     LayoutDirection: =LayoutDirection.Horizontal
                                     RadiusBottomLeft: =RadiusMedium
@@ -1556,7 +1758,7 @@ Screens:
                                   Control: Label@2.5.1
                                   Properties:
                                     Align: =Align.Center
-                                    Color: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorMuted, ColorAccent)
+                                    Color: =If((ThisItem.IsFull && !ThisItem.IsMine) || ThisItem.IsDone, ColorMuted, ColorAccent)
                                     FontWeight: =FontWeight.Bold
                                     Height: =14
                                     PaddingBottom: =0
@@ -1568,24 +1770,24 @@ Screens:
                                     Visible: =!IsBlank(ThisItem.DueDate)
                                     Width: =DateTile.Width
                                     X: =DateTile.X
-                                    Y: =DateTile.Y + 4
+                                    Y: =DateTile.Y + 8
                               - DateDay:
                                   Control: Label@2.5.1
                                   Properties:
                                     Align: =Align.Center
-                                    Color: =If(ThisItem.IsFull && !ThisItem.IsMine, ColorMuted, ColorAccent)
-                                    FontWeight: =FontWeight.Semibold
-                                    Height: =22
+                                    Color: =If((ThisItem.IsFull && !ThisItem.IsMine) || ThisItem.IsDone, ColorMuted, ColorAccent)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =14
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =SizeHeading
+                                    Size: =SizeOverline
                                     Text: =Text(ThisItem.DueDate, "d")
                                     Visible: =!IsBlank(ThisItem.DueDate)
                                     Width: =DateTile.Width
                                     X: =DateTile.X
-                                    Y: =DateTile.Y + 18
+                                    Y: =DateTile.Y + 22
                               - TripDot:
                                   Control: GroupContainer@1.5.0
                                   Variant: AutoLayout
@@ -1715,7 +1917,7 @@ Screens:
                                     Color: =ColorInk2
                                     Height: =14
                                     Icon: =Icon.Waypoint
-                                    Visible: =!IsBlank(ThisItem.TaskLocation)
+                                    Visible: =!IsBlank(Trim(ThisItem.TaskLocation))
                                     Width: =14
                                     X: |-
                                       =If(
@@ -1735,7 +1937,7 @@ Screens:
                                     PaddingTop: =0
                                     Size: =SizeCaption
                                     Text: =ThisItem.TaskLocation
-                                    Visible: =!IsBlank(ThisItem.TaskLocation)
+                                    Visible: =!IsBlank(Trim(ThisItem.TaskLocation))
                                     Width: =Card.X + Card.Width - 15 - Self.X
                                     Wrap: =false
                                     X: =PlaceIcon.X + 18
@@ -1757,8 +1959,7 @@ Screens:
                                     BorderThickness: =0
                                     Color: =RGBA(0, 0, 0, 0)
                                     Fill: =RGBA(0, 0, 0, 0)
-                                    FocusedBorderColor: =ColorSelected
-                                    FocusedBorderThickness: =2
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =Card.Height
                                     HoverColor: =RGBA(0, 0, 0, 0)
                                     HoverFill: =RGBA(0, 0, 0, 0)
@@ -1781,6 +1982,7 @@ Screens:
                                     Color: =If(ThisItem.IsMine, ColorPositive, ColorWhite)
                                     DisplayMode: =If(varBusy > 0, DisplayMode.Disabled, DisplayMode.Edit)
                                     Fill: =If(ThisItem.IsMine, ColorPositiveSoft, ColorAccent)
+                                    FocusedBorderThickness: =Self.BorderThickness
                                     Height: =30
                                     HoverColor: =Self.Color
                                     HoverFill: =ColorFade(Self.Fill, -10%)
@@ -1819,48 +2021,6 @@ Screens:
                                     Width: =If(ThisItem.IsMine || varBusy = ThisItem.ID, 107, 46)
                                     X: =Card.X + Card.Width - 15 - Self.Width
                                     Y: =Card.Y + 150
-                              - PeopleCircles:
-                                  Control: Image@2.2.3
-                                  Properties:
-                                    AccessibleLabel: =People.Text
-                                    Height: =30
-                                    Image: |-
-                                      =With(
-                                          {
-                                              people: Min(2, ThisItem.PeopleCount),
-                                              filled: Min(3, ThisItem.PeopleCount)   // the third circle is "…"
-                                          },
-                                          "data:image/svg+xml;utf8," & EncodeUrl(
-                                              "<svg xmlns='http://www.w3.org/2000/svg' width='" & Self.Width & "' height='30'>" &
-                                              Concat(
-                                                  // Draw the last circle first, so the first person ends up on top
-                                                  Sequence(ThisItem.CircleCount),
-                                                  With(
-                                                      {slot: ThisItem.CircleCount + 1 - Value},
-                                                      With(
-                                                          {
-                                                              middle: slot * 20 - 5,
-                                                              name: If(slot <= people, FullName(Index(ThisItem.Participants, slot).DisplayName), "")
-                                                          },
-                                                          If(
-                                                              // Open spot: dashed outline
-                                                              slot > filled,
-                                                              "<circle cx='" & middle & "' cy='15' r='12.25' fill='#FFFFFF' stroke='#66737F' stroke-width='1.5' stroke-dasharray='3 2'/>",
-                                                              // Person or "…": white ring, then the color and letters
-                                                              "<circle cx='" & middle & "' cy='15' r='15' fill='#FFFFFF'/>" &
-                                                              "<circle cx='" & middle & "' cy='15' r='13' fill='" & If(slot <= people, Index(AvatarHex, Mod(Len(name), 4) + 1).Value, "#DDE4EA") & "'/>" &
-                                                              "<text x='" & middle & "' y='18.6' text-anchor='middle' font-family='Open Sans, Segoe UI, sans-serif' font-size='10' font-weight='700' fill='" & If(slot <= people, "#FFFFFF", "#4F5F6D") & "'>" & If(slot <= people, NameInitials(name), "…") & "</text>"
-                                                          )
-                                                      )
-                                                  )
-                                              ) &
-                                              "</svg>"
-                                          )
-                                      )
-                                    Visible: =ThisItem.CircleCount > 0
-                                    Width: =ThisItem.CircleCount * 20 + 10
-                                    X: =Card.X + 13
-                                    Y: =Card.Y + 150
                               - People:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1875,80 +2035,127 @@ Screens:
                                       =With(
                                           {
                                               n: ThisItem.PeopleCount,
-                                              names: ForAll(
-                                                  FirstN(Filter(ThisItem.Participants, Lower(Email) <> MyEmail), 2),
-                                                  With(
-                                                      {d: DisplayName, c: Find(",", DisplayName)},
-                                                      If(c > 0, Trim(Mid(d, c + 1)) & " " & Trim(Left(d, c - 1)), d)
-                                                  )
-                                              )
+                                              // Up to two people besides you
+                                              names: ForAll(FirstN(Filter(ThisItem.Participants, !IsMe(Email)), 2), FirstName(DisplayName)),
+                                              others: (ThisItem.PeopleCount - 1) & If(ThisItem.PeopleCount = 2, " other", " others"),
+                                              openNote: If(ThisItem.OpenSpots > 0, " · " & ThisItem.OpenSpots & " open", "")
                                           },
                                           With(
                                               {
                                                   who: If(
                                                       n = 0, "No one yet",
                                                       ThisItem.IsMine && n = 1, "Just you",
-                                                      ThisItem.IsMine && n = 2, "You and " & First(names).Value,
-                                                      ThisItem.IsMine, "You and " & (n - 1) & " others",
+                                                      ThisItem.IsMine && n = 2, "You and " & Coalesce(First(names).Value, others),
+                                                      ThisItem.IsMine, "You and " & others,
                                                       n = 1, First(names).Value,
-                                                      n = 2, Concat(names, Value, ", "),
-                                                      First(names).Value & " and " & (n - 1) & " others"
+                                                      n = 2, Concat(names, Value, " and "),
+                                                      First(names).Value & " and " & others
                                                   ),
-                                                  openNote: If(ThisItem.OpenSpots > 0, " · " & ThisItem.OpenSpots & " open", "")
+                                                  shorter: If(ThisItem.IsMine, "You and " & others, n & If(n = 1, " person", " people"))
                                               },
-                                              // When the names don't fit, show a count so the open spots aren't cut off
-                                              If(Len(who & openNote) * 6 > Self.Width, n & If(n = 1, " person", " people"), who) & openNote
+                                              // Use the longest one that fits
+                                              If(
+                                                  Len(who & openNote) * 6 <= Self.Width, who & openNote,
+                                                  // You're already in, so the open count goes before you do. The dashed circles still show there's room.
+                                                  ThisItem.IsMine && Len(shorter & openNote) * 6 > Self.Width, shorter,
+                                                  shorter & openNote
+                                              )
                                           )
                                       )
                                     Width: =If(ActionButton.Visible, ActionButton.X - 10, Card.X + Card.Width - 15) - Self.X
                                     Wrap: =false
-                                    X: =If(ThisItem.CircleCount = 0, Card.X + 15, PeopleCircles.X + PeopleCircles.Width + 8)
+                                    X: =If(ThisItem.CircleCount = 0, Card.X + 15, Card.X + 31 + 20 * ThisItem.CircleCount)
                                     Y: =Card.Y + 157
-                              - SecondPhoto:
+                              - OpenCircles:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: =ThisItem.OpenSpots & If(ThisItem.OpenSpots = 1, " open spot", " open spots")
+                                    Height: =30
+                                    Image: |-
+                                      =// One or two dashed circles. The first is drawn last, so it ends up on top.
+                                      With(
+                                          {dashed: "' cy='15' r='12.25' fill='#FFFFFF' stroke='#66737F' stroke-width='1.5' stroke-dasharray='3 2'/>"},
+                                          "data:image/svg+xml;utf8," & EncodeUrl(
+                                              "<svg xmlns='http://www.w3.org/2000/svg' width='" & Self.Width & "' height='30'>" &
+                                              If(ThisItem.OpenSpots >= 2, "<circle cx='35" & dashed) &
+                                              "<circle cx='15" & dashed & "</svg>"
+                                          )
+                                      )
+                                    Visible: =ThisItem.OpenSpots > 0
+                                    Width: =10 + 20 * Min(2, ThisItem.OpenSpots)
+                                    X: =Card.X + 13 + 20 * Min(3, ThisItem.PeopleCount)
+                                    Y: =Card.Y + 150
+                              - MorePeople:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: =Concat(ThisItem.Participants, FullName(DisplayName), ", ")
+                                    BorderColor: =ColorWhite
+                                    BorderThickness: =2
+                                    Height: =30
+                                    HoverBorderColor: =ColorWhite
+                                    Image: =LetterCircle("…", "#DDE4EA", "#4F5F6D")
+                                    ImagePosition: =ImagePosition.Fill
+                                    PressedBorderColor: =ColorWhite
+                                    RadiusBottomLeft: =15
+                                    RadiusBottomRight: =15
+                                    RadiusTopLeft: =15
+                                    RadiusTopRight: =15
+                                    Tooltip: =Self.AccessibleLabel
+                                    Visible: =ThisItem.PeopleCount >= 3
+                                    Width: =30
+                                    X: =Card.X + 13 + 20 * 2
+                                    Y: =Card.Y + 150
+                              - PersonTwo:
                                   Control: Image@2.2.3
                                   Properties:
                                     AccessibleLabel: =If(ThisItem.PeopleCount >= 2, FullName(Index(ThisItem.Participants, 2).DisplayName), "")
-                                    Height: =26
-                                    Image: =If(ThisItem.PeopleCount >= 2, LookUp(PhotoList, PersonEmail = Lower(Index(ThisItem.Participants, 2).Email), Photo))
-                                    ImagePosition: =ImagePosition.Fill
-                                    RadiusBottomLeft: =13
-                                    RadiusBottomRight: =13
-                                    RadiusTopLeft: =13
-                                    RadiusTopRight: =13
-                                    Visible: =!IsBlank(Self.Image)
-                                    Width: =26
-                                    X: =PeopleCircles.X + 22
-                                    Y: =PeopleCircles.Y + 2
-                              - FirstCircle:
-                                  Control: Image@2.2.3
-                                  Properties:
+                                    BorderColor: =ColorWhite
+                                    BorderThickness: =2
                                     Height: =30
+                                    HoverBorderColor: =ColorWhite
                                     Image: |-
-                                      =// The first person's circle again, so it overlaps the second person's photo
-                                      With(
-                                          {name: FullName(First(ThisItem.Participants).DisplayName)},
-                                          "data:image/svg+xml;utf8," & EncodeUrl(
-                                              "<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><circle cx='15' cy='15' r='15' fill='#FFFFFF'/>" &
-                                              "<circle cx='15' cy='15' r='13' fill='" & Index(AvatarHex, Mod(Len(name), 4) + 1).Value & "'/>" &
-                                              "<text x='15' y='18.6' text-anchor='middle' font-family='Open Sans, Segoe UI, sans-serif' font-size='10' font-weight='700' fill='#FFFFFF'>" & NameInitials(name) & "</text></svg>"
+                                      =If(
+                                          ThisItem.PeopleCount >= 2,
+                                          With(
+                                              {photo: LookUp(PhotoList, PersonEmail = Lower(Index(ThisItem.Participants, 2).Email), Photo)},
+                                              If(!IsBlank(photo), photo, InitialsCircle(FullName(Index(ThisItem.Participants, 2).DisplayName)))
                                           )
                                       )
-                                    Visible: =SecondPhoto.Visible
+                                    ImagePosition: =ImagePosition.Fill
+                                    PressedBorderColor: =ColorWhite
+                                    RadiusBottomLeft: =15
+                                    RadiusBottomRight: =15
+                                    RadiusTopLeft: =15
+                                    RadiusTopRight: =15
+                                    Tooltip: =Self.AccessibleLabel
+                                    Visible: =ThisItem.PeopleCount >= 2
                                     Width: =30
-                                    X: =PeopleCircles.X
-                                    Y: =PeopleCircles.Y
-                              - FirstPhoto:
+                                    X: =Card.X + 13 + 20 * 1
+                                    Y: =Card.Y + 150
+                              - PersonOne:
                                   Control: Image@2.2.3
                                   Properties:
-                                    AccessibleLabel: =If(ThisItem.PeopleCount >= 1, FullName(First(ThisItem.Participants).DisplayName), "")
-                                    Height: =26
-                                    Image: =If(ThisItem.PeopleCount >= 1, LookUp(PhotoList, PersonEmail = Lower(First(ThisItem.Participants).Email), Photo))
+                                    AccessibleLabel: =If(ThisItem.PeopleCount >= 1, FullName(Index(ThisItem.Participants, 1).DisplayName), "")
+                                    BorderColor: =ColorWhite
+                                    BorderThickness: =2
+                                    Height: =30
+                                    HoverBorderColor: =ColorWhite
+                                    Image: |-
+                                      =If(
+                                          ThisItem.PeopleCount >= 1,
+                                          With(
+                                              {photo: LookUp(PhotoList, PersonEmail = Lower(Index(ThisItem.Participants, 1).Email), Photo)},
+                                              If(!IsBlank(photo), photo, InitialsCircle(FullName(Index(ThisItem.Participants, 1).DisplayName)))
+                                          )
+                                      )
                                     ImagePosition: =ImagePosition.Fill
-                                    RadiusBottomLeft: =13
-                                    RadiusBottomRight: =13
-                                    RadiusTopLeft: =13
-                                    RadiusTopRight: =13
-                                    Visible: =!IsBlank(Self.Image)
-                                    Width: =26
-                                    X: =PeopleCircles.X + 2
-                                    Y: =PeopleCircles.Y + 2
+                                    PressedBorderColor: =ColorWhite
+                                    RadiusBottomLeft: =15
+                                    RadiusBottomRight: =15
+                                    RadiusTopLeft: =15
+                                    RadiusTopRight: =15
+                                    Tooltip: =Self.AccessibleLabel
+                                    Visible: =ThisItem.PeopleCount >= 1
+                                    Width: =30
+                                    X: =Card.X + 13
+                                    Y: =Card.Y + 150

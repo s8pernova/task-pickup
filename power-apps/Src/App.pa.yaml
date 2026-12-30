@@ -51,6 +51,9 @@ App:
 
       // The person using the app, lowercased for matching
       MyEmail = Lower(User().Email);
+      // Some people's mailbox name differs from their sign-in name, and SharePoint stores the mailbox name
+      MyMailbox = Lower(Coalesce(IfError(Office365Users.MyProfileV2().mail, ""), MyEmail));
+      IsMe(personEmail: Text): Boolean = Lower(personEmail) = MyEmail || Lower(personEmail) = MyMailbox;
 
       // Trip colors, handed out in order. Alt. Breaks (ID 0) comes first, then trips in the order they were added.
       TripPalette = [ColorValue("#7A1E3A"), ColorValue("#24563A"), ColorValue("#1D4E73"), ColorValue("#9A4410"), ColorValue("#9C3D5A"), ColorValue("#6B3F7A"), ColorValue("#146C6C"), ColorValue("#5C6B1F"), ColorValue("#3D4A8F")];
@@ -73,7 +76,31 @@ App:
           {comma: Find(",", rawName)},
           If(comma > 0, Trim(Mid(rawName, comma + 1)) & " " & Trim(Left(rawName, comma - 1)), rawName)
       );
-      NameInitials(personName: Text): Text = Upper(Left(personName, 1) & Left(Last(Split(personName, " ")).Value, 1));
+      // For the cards. The sidebar and hovering over a circle show the full name.
+      FirstName(rawName: Text): Text = First(Split(Trim(FullName(rawName)), " ")).Value;
+      NameInitials(personName: Text): Text = With(
+          {words: Filter(Split(Trim(personName), " "), !IsBlank(Value))},
+          Upper(Left(First(words).Value, 1) & If(CountRows(words) > 1, Left(Last(words).Value, 1)))
+      );
+
+      // A circle with letters in it, for people without a photo and for "…"
+      LetterCircle(letters: Text, circleHex: Text, letterHex: Text): Text =
+          "data:image/svg+xml;utf8," & EncodeUrl(
+              "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><circle cx='13' cy='13' r='13' fill='" & circleHex & "'/>" &
+              "<text x='13' y='16.6' text-anchor='middle' font-family='Open Sans, Segoe UI, sans-serif' font-size='10' font-weight='700' fill='" & letterHex & "'>" & letters & "</text></svg>"
+          );
+      InitialsCircle(personName: Text): Text = LetterCircle(NameInitials(personName), Index(AvatarHex, Mod(Len(personName), 4) + 1).Value, "#FFFFFF");
+
+      // Background of a filter button: border, checkbox, and a checkmark when it's on
+      FilterBox(boxWidth: Number, isOn: Boolean): Text =
+          "data:image/svg+xml;utf8," & EncodeUrl(
+              "<svg xmlns='http://www.w3.org/2000/svg' width='" & boxWidth & "' height='30'><rect x='0.5' y='0.5' width='" & (boxWidth - 1) & "' height='29' rx='5.5' " &
+              If(
+                  isOn,
+                  "fill='#0A4A5E' stroke='#0A4A5E'/><path d='M15.1 15.3L16.9 17.1L20.9 13.1' fill='none' stroke='#FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>",
+                  "fill='#FFFFFF' stroke='#DDE4EA'/><rect x='11.75' y='8.75' width='12.5' height='12.5' rx='3.25' fill='#FFFFFF' stroke='#DDE4EA' stroke-width='1.5'/>"
+              ) & "</svg>"
+          );
 
       // Every trip with its color, plus Alt. Breaks (ID 0) for tasks with no trip
       TripList = Ungroup(
@@ -97,7 +124,7 @@ App:
 
       // My signups, to tell finished tasks from active ones
       MySignups = ForAll(
-          Filter('Task Pickup - Signups', Participant.Email = MyEmail),
+          Filter('Task Pickup - Signups', Participant.Email = MyEmail || Participant.Email = MyMailbox),
           {TaskId: Task.Id, MyState: Progress.Value}
       );
 
@@ -108,9 +135,9 @@ App:
           TripTitle, LookUp(TripList, TripId = Coalesce(Trip.Id, 0), TripTitle),
           TripDotColor, LookUp(TripList, TripId = Coalesce(Trip.Id, 0), TripColor),
           PeopleCount, CountRows(Participants),
-          IsMine, !IsBlank(LookUp(Participants, Lower(Email) = MyEmail)),
+          IsMine, !IsEmpty(Filter(Participants, IsMe(Email))),
           IsDone, LookUp(MySignups, TaskId = ID, MyState) = "Completed",
-          SearchIn, Title & " " & Description & " " & Concat(Participants, DisplayName, " "),
+          IsOverdue, !IsBlank(DueDate) && DueDate < Today(),
           SortDate, Coalesce(DueDate, Date(1900, 1, 1))   // no due date sorts first (ADR 0012)
       );
 
@@ -118,18 +145,22 @@ App:
       OpenTasks = Sort(
           AddColumns(
               AddColumns(
-                  Filter(TaskRows, IsBlank(DueDate) || DueDate >= Today() || (IsMine && !IsDone)),
-                  OpenSpots, If(IsBlank(Capacity), Blank(), Max(0, Capacity - PeopleCount)),
-                  IsFull, !IsBlank(Capacity) && PeopleCount >= Capacity
+                  Filter(TaskRows, !IsOverdue || (IsMine && !IsDone)),
+                  OpenSpots, If(IsBlank(Capacity) || IsOverdue, Blank(), Max(0, Capacity - PeopleCount)),
+                  IsFull, !IsBlank(Capacity) && PeopleCount >= Capacity,
+                  // What the search box looks through
+                  SearchIn, Title & " " & Description & " " & TripTitle & " " & TaskLocation & " " & Concat(Participants, DisplayName, " ")
               ),
               StatusText, If(
                   IsDone, "Done",
-                  !IsBlank(DueDate) && DueDate < Today(), "Overdue",
+                  IsOverdue, "Overdue",
                   IsMine, "You're in",
                   IsFull, "Full",
                   !IsBlank(DueDate) && DateDiff(Today(), DueDate) <= 2, "Due soon",
                   "Available"
               ),
+              // Room to join: finished and overdue tasks have none, and a blank Capacity means no limit
+              HasRoom, !IsDone && !IsOverdue && !IsFull,
               // Circles on the card: two people, "…" for more, then up to two open spots
               CircleCount, Min(3, PeopleCount) + Min(2, Coalesce(OpenSpots, 0))
           ),
@@ -165,17 +196,50 @@ App:
       // Each word typed in the search box. A task matches when it contains all of them, in any order.
       SearchWords = Filter(Split(Trim(SearchBox.Text), " "), !IsBlank(Value));
 
-      // Search and the sidebar filters: a day, trips, time, or only my tasks. The calendar and trip counts ignore them.
-      HasFilters = !IsEmpty(SearchWords) || !IsBlank(varDay) || Coalesce(varMinutes, 0) > 0 || varMine || CountRows(colTrips) > 0;
-      ShownTasks = Filter(
+      // What the filter row and the sidebar narrow (ADR 0013). The calendar and trip counts ignore all of it.
+      HasFilters = !IsEmpty(SearchWords) || !IsBlank(varDay) || Coalesce(varMinutes, 0) > 0 || CountRows(colTrips) > 0 || varOpen || varWeek || varDateless || varMine;
+
+      // Search, trips, and time always narrow the list, and the counts on the filter buttons follow them
+      SearchedTasks = Filter(
           OpenTasks,
           IsEmpty(Filter(SearchWords, !(Value in SearchIn))),
-          IsBlank(varDay) || DueDate = varDay,
           CountRows(colTrips) = 0 || TripKey in colTrips.TripId,
-          Coalesce(varMinutes, 0) = 0 || (!IsBlank(EstimatedMinutes) && EstimatedMinutes <= varMinutes),
-          !varMine || IsMine
+          Coalesce(varMinutes, 0) = 0 || (!IsBlank(EstimatedMinutes) && EstimatedMinutes <= varMinutes)
       );
-      NothingMatches = HasFilters && CountRows(ShownTasks) = 0;
+
+      // "Due this week" is the next 7 days, counting today
+      WeekEnd = DateAdd(Today(), 6, TimeUnit.Days);
+      FilterCounts = {
+          OpenCount: CountRows(Filter(SearchedTasks, HasRoom)),
+          WeekCount: CountRows(Filter(SearchedTasks, !IsBlank(DueDate) && DueDate >= Today() && DueDate <= WeekEnd)),
+          DatelessCount: CountRows(Filter(SearchedTasks, IsBlank(DueDate))),
+          MineCount: CountRows(Filter(SearchedTasks, IsMine))
+      };
+
+      // The task list. Date choices add together, and the others each narrow it.
+      ShownTasks = Sort(
+          Filter(
+              SearchedTasks,
+              !varOpen || HasRoom,
+              !varMine || IsMine,
+              (IsBlank(varDay) && !varWeek && !varDateless) ||
+                  (!IsBlank(varDay) && DueDate = varDay) ||
+                  (varWeek && !IsBlank(DueDate) && DueDate >= Today() && DueDate <= WeekEnd) ||
+                  (varDateless && IsBlank(DueDate))
+          ),
+          // Ties go by due date, then A to Z
+          Switch(
+              SortMenu.Selected.Value,
+              // Most open spots first, then tasks with no limit, then ones nobody can join
+              "Open spots", If(!HasRoom, "9999", IsBlank(Capacity), "5000", Text(4000 - OpenSpots, "0000")),
+              // Shortest first, then tasks with no time set
+              "Effort", If(IsBlank(EstimatedMinutes), "99999", Text(EstimatedMinutes, "00000")),
+              ""
+          ) & Text(SortDate, "yyyymmdd") & Lower(Title),
+          SortOrder.Ascending
+      );
+      // The message instead of the grid. With no filters on, wait for the lists to load first.
+      NothingMatches = CountRows(ShownTasks) = 0 && (HasFilters || varLoaded);
 
       // Trips with the most tasks first, then A to Z
       TripRows = Sort(
