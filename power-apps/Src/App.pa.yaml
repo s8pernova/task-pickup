@@ -27,7 +27,6 @@ App:
       ColorPositiveSoft = ColorValue("#E3F2E8");
       ColorWarning = ColorValue("#B45309");
       ColorWarningSoft = ColorValue("#FDF0DC");
-      ColorProgramWide = ColorValue("#7A1E3A");
 
       // Font and text sizes (points = pixels x 0.75)
       AppFont = Font.'Open Sans';
@@ -44,43 +43,180 @@ App:
       RadiusLarge = 8;
       RadiusShell = 16;
 
+      // Logo (design/branding/logos/task-pickup-light-v2.svg)
+      LogoLight = "data:image/svg+xml;utf8," & EncodeUrl("<svg width='2160' height='362' viewBox='0 0 2160 362' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1363 2C1334 12 1304 37 1268 82C1239 118 1229 127 1217 127C1209 127 1205 124 1190 113C1157 88 1131 75 1105 72C1097 71 1086 73 1085 76C1083 80 1086 85 1094 90C1134 118 1158 153 1168 198C1171 216 1171 243 1167 268C1162 295 1164 296 1183 280C1208 261 1229 232 1279 151C1316 92 1332 70 1360 35C1378 13 1382 8 1381 4C1381 -1 1374 -1 1363 2Z' fill='#0F6E8C'/><path d='M1203 22C1178 33 1173 65 1192 85C1207 100 1230 101 1247 86C1259 76 1263 55 1256 40C1252 32 1242 22 1234 20C1225 17 1211 18 1203 22Z' fill='#8CC4D6'/><path d='M2087 74C2111 74 2129 81 2141 96C2154 111 2160 135 2160 167C2160 187 2158 205 2153 221C2148 236 2142 250 2134 261C2125 272 2116 280 2105 286C2094 291 2082 294 2069 294C2055 294 2044 291 2037 285C2029 279 2023 271 2018 260C2018 269 2017 277 2017 281C2016 286 2016 290 2015 293C2015 296 2015 299 2015 301C2015 304 2014 307 2014 311C2014 314 2013 320 2013 326C2012 333 2011 342 2010 354C2010 357 2009 359 2008 360C2007 361 2005 362 2002 362H1988C1980 362 1973 361 1968 359C1963 358 1959 355 1956 352C1953 349 1951 345 1950 341C1949 336 1948 331 1948 325C1948 323 1949 316 1950 304C1950 293 1951 279 1952 264C1954 248 1955 230 1956 212C1958 194 1959 176 1960 160C1962 143 1963 128 1964 115C1965 102 1965 94 1966 89C1966 83 1967 80 1968 79C1969 78 1971 77 1974 77H1989C2003 77 2013 80 2019 86C2026 92 2029 99 2029 107C2035 95 2042 86 2052 81C2061 76 2073 74 2087 74ZM2059 125C2046 125 2036 131 2030 142C2023 153 2020 169 2020 189C2020 195 2021 202 2022 208C2023 215 2024 221 2027 226C2029 231 2032 235 2036 238C2040 241 2045 243 2051 243C2062 243 2072 237 2079 226C2087 216 2090 199 2090 175C2090 169 2090 163 2089 157C2088 151 2087 145 2084 141C2082 136 2079 132 2075 129C2070 126 2065 125 2059 125Z' fill='#14202B'/><path d='M1795 110C1795 116 1795 123 1794 133C1793 143 1792 153 1791 164C1790 174 1789 184 1788 194C1787 203 1787 210 1787 214C1787 223 1789 230 1794 235C1798 240 1804 242 1812 242C1819 242 1825 240 1830 234C1835 229 1839 221 1841 213C1845 204 1847 193 1849 182C1851 171 1852 159 1853 148C1854 136 1854 125 1855 114C1856 103 1857 93 1857 85C1858 83 1858 81 1860 80C1861 78 1863 77 1866 77H1880C1888 77 1894 78 1899 80C1904 82 1908 84 1911 87C1914 90 1916 94 1917 99C1919 103 1919 108 1919 114C1919 118 1919 124 1918 131C1918 138 1918 148 1916 160C1915 173 1914 189 1913 208C1911 227 1910 251 1908 279C1907 285 1906 288 1906 289C1905 290 1903 290 1899 290H1884C1877 290 1870 289 1865 288C1860 286 1856 284 1853 281C1850 278 1848 274 1846 271C1845 267 1844 263 1844 259C1840 265 1836 271 1831 276C1826 280 1821 284 1816 287C1811 289 1806 291 1800 292C1795 294 1790 294 1785 294C1775 294 1766 293 1758 290C1751 286 1744 282 1739 276C1733 271 1729 265 1727 257C1724 250 1722 242 1722 233C1722 230 1722 224 1723 217C1723 209 1724 200 1724 191C1725 181 1726 171 1727 161C1727 150 1728 140 1729 130C1729 121 1730 112 1730 105C1731 98 1732 93 1732 89C1733 85 1734 82 1735 80C1737 78 1739 77 1743 77H1755C1763 77 1770 78 1775 80C1780 81 1784 83 1787 86C1790 89 1792 93 1793 97C1794 101 1795 105 1795 110Z' fill='#14202B'/><path d='M1696 259C1696 260 1696 263 1694 267C1693 271 1691 275 1688 279C1685 283 1682 287 1677 290C1673 293 1668 294 1662 294C1655 294 1648 292 1642 287C1635 283 1628 276 1621 268C1615 260 1608 251 1601 240C1594 229 1587 217 1580 204C1579 218 1578 231 1577 244C1576 257 1575 270 1574 283C1574 286 1573 288 1572 289C1571 290 1569 290 1566 290H1552C1544 290 1537 290 1532 288C1527 286 1523 284 1520 281C1517 278 1515 274 1514 269C1513 264 1512 259 1512 252C1512 249 1512 246 1513 243C1513 239 1513 235 1514 228C1514 222 1515 214 1516 204C1517 194 1518 181 1519 164C1521 148 1522 127 1524 103C1525 79 1527 50 1529 15C1530 9 1530 6 1531 5C1532 4 1534 4 1537 4H1553C1561 4 1567 5 1572 7C1577 8 1582 11 1585 14C1588 17 1590 21 1591 25C1592 29 1593 33 1593 38C1593 40 1593 45 1592 51C1592 57 1591 64 1591 73C1590 81 1590 91 1589 102C1588 113 1587 124 1586 136L1648 79C1650 77 1652 76 1654 75C1656 74 1658 74 1659 74C1662 74 1665 76 1668 79C1672 83 1675 87 1677 92C1681 97 1683 102 1685 107C1687 112 1688 116 1688 119C1688 126 1682 134 1670 142C1658 151 1640 160 1616 170C1626 182 1637 194 1647 204C1656 214 1665 223 1672 230C1680 238 1685 244 1690 249C1694 254 1696 257 1696 259Z' fill='#14202B'/><path d='M1414 243C1421 243 1428 242 1433 240C1439 238 1444 235 1448 233C1452 230 1455 228 1458 226C1461 224 1464 223 1466 223C1472 223 1475 226 1475 234C1475 236 1474 239 1474 242C1473 245 1472 248 1471 252C1469 255 1468 259 1466 262C1465 265 1464 267 1463 269C1461 270 1459 272 1456 275C1452 278 1448 281 1443 283C1437 286 1431 289 1424 291C1417 293 1409 294 1400 294C1390 294 1380 293 1369 290C1359 287 1350 282 1341 274C1333 267 1325 257 1320 245C1314 232 1312 216 1312 197C1312 191 1312 183 1313 175C1314 166 1316 157 1319 148C1321 139 1325 130 1330 121C1335 112 1341 104 1349 97C1357 90 1367 84 1378 80C1389 76 1403 74 1418 74C1431 74 1442 75 1451 78C1460 81 1467 85 1473 90C1479 95 1484 101 1486 108C1490 114 1491 122 1491 129C1491 143 1487 154 1478 160C1469 167 1457 170 1441 170C1437 170 1434 170 1433 169C1431 168 1431 167 1431 165C1431 158 1431 153 1430 148C1430 143 1429 139 1428 136C1427 132 1425 130 1423 128C1421 126 1417 125 1413 125C1405 125 1399 128 1394 133C1389 138 1385 144 1383 152C1381 159 1379 166 1378 174C1378 182 1377 188 1377 194C1377 212 1380 225 1386 232C1392 239 1401 243 1414 243Z' fill='#14202B'/><path d='M911 290C897 290 886 288 880 282C874 276 871 267 871 256C871 253 871 247 872 240C872 233 873 224 874 214C874 204 875 193 876 181C877 169 878 157 879 144C880 129 881 116 882 105C883 94 884 85 884 77C885 69 885 62 886 57C886 52 886 47 886 43C887 39 887 35 887 32C887 29 887 25 887 21C887 19 888 18 889 17C890 16 892 15 893 15C900 15 907 15 915 15C923 15 931 14 939 14C947 13 955 13 962 12C970 12 976 12 982 12C998 12 1013 14 1024 18C1036 22 1046 27 1053 35C1060 43 1066 52 1069 63C1073 74 1075 86 1075 100C1075 115 1073 130 1068 144C1065 158 1058 170 1050 181C1041 192 1030 201 1017 207C1004 214 988 217 969 217C958 217 949 216 941 213L935 285C935 287 935 288 934 289C933 290 932 290 929 290H911ZM974 70C971 70 967 70 963 70C959 71 954 71 950 72C949 82 949 96 948 111C947 127 946 143 945 160C949 161 952 162 956 162C960 162 963 163 966 163C975 163 983 161 988 156C994 152 998 147 1001 141C1004 134 1006 128 1007 121C1008 114 1009 109 1009 104C1009 93 1006 84 1001 79C996 73 987 70 974 70Z' fill='#14202B'/><path d='M760 259C760 260 759 263 758 267C756 271 754 275 751 279C749 283 745 287 741 290C736 293 731 294 725 294C719 294 712 292 705 287C698 283 691 276 684 268C678 260 671 251 664 240C657 229 650 217 643 204C642 218 641 231 640 244C639 257 638 270 637 283C637 286 636 288 635 289C634 290 632 290 629 290H615C607 290 600 290 595 288C590 286 586 284 583 281C580 278 578 274 577 269C576 264 575 259 575 252C575 249 576 246 576 243C576 239 576 235 577 228C577 222 578 214 579 204C580 194 581 181 582 164C584 148 585 127 587 103C588 79 590 50 592 15C593 9 593 6 594 5C595 4 597 4 601 4H616C624 4 630 5 635 7C641 8 645 11 648 14C651 17 653 21 654 25C655 29 656 33 656 38C656 40 656 45 655 51C655 57 654 64 654 73C653 81 653 91 652 102C651 113 650 124 649 136L711 79C713 77 716 76 717 75C719 74 721 74 722 74C725 74 728 76 731 79C735 83 738 87 741 92C744 97 746 102 748 107C750 112 751 116 751 119C751 126 745 134 733 142C721 151 703 160 679 170C690 182 700 194 710 204C719 214 728 223 735 230C743 238 749 244 753 249C757 254 760 257 760 259Z' fill='#14202B'/><path d='M484 74C506 74 522 78 533 87C543 95 548 106 548 120C548 131 544 140 537 146C530 152 520 154 507 154C503 154 501 154 499 153C498 153 497 151 497 149C497 147 497 144 497 141C496 138 495 135 494 133C493 130 490 128 487 126C485 124 480 123 475 123C468 123 462 125 458 129C453 132 451 136 451 141C451 147 453 151 458 154C462 158 468 161 475 163C482 166 489 169 497 172C505 175 512 179 519 184C526 189 532 195 536 202C541 210 543 219 543 231C543 249 536 265 523 276C510 288 490 294 464 294C457 294 449 294 439 292C430 291 421 290 412 287C404 285 397 281 391 277C385 273 382 268 382 262C382 259 383 257 383 253C384 250 386 247 388 244C390 240 392 238 395 236C397 233 401 232 405 232C408 232 411 233 413 235C416 236 419 238 422 240C426 241 430 243 435 244C440 246 447 247 456 247C462 247 468 246 473 244C478 243 480 239 480 234C480 229 478 225 474 222C470 219 465 216 458 214C452 211 445 208 438 206C431 202 424 198 417 194C411 189 406 182 402 175C398 167 396 157 396 145C396 132 398 121 403 112C409 103 416 95 424 89C432 84 442 80 453 77C463 75 474 74 484 74Z' fill='#14202B'/><path d='M165 243C165 220 175 201 196 188C217 175 248 168 288 167C289 164 289 162 289 160C289 158 289 155 289 153C289 144 288 138 285 133C281 128 275 125 265 125C260 125 255 126 252 128C249 129 246 132 244 134C242 137 240 140 239 144C238 148 236 152 235 157C235 159 234 161 232 161C230 162 227 162 223 162C197 162 184 152 184 132C184 124 186 117 189 110C193 102 199 96 206 91C213 86 223 81 234 78C245 75 258 74 273 74C301 74 322 79 335 91C348 103 354 120 354 142C354 145 354 150 353 157C352 164 352 172 351 180C350 188 349 196 348 203C348 210 348 216 348 218C348 225 349 229 351 232C353 235 356 237 359 238C362 239 365 240 367 240C369 241 370 242 370 244C370 250 370 255 368 261C367 267 364 273 360 278C357 283 352 287 346 290C340 293 333 294 324 294C312 294 302 291 296 285C290 279 286 271 284 261C278 270 269 277 259 284C250 291 237 294 221 294C213 294 206 293 199 292C192 290 186 287 181 283C176 279 172 273 169 267C166 260 165 252 165 243ZM285 199C278 199 272 199 265 200C259 201 253 203 248 205C243 207 239 210 236 214C233 217 231 222 231 227C231 233 233 237 237 239C240 242 245 243 249 243C253 243 257 242 261 240C265 238 269 236 272 232C275 228 278 223 281 218C283 213 284 206 285 199Z' fill='#14202B'/><path d='M133 70L119 285C118 288 117 290 114 290H93C79 290 68 288 62 282C56 276 53 268 53 257C53 254 53 248 53 240C54 232 55 223 55 213C56 202 57 191 58 179C59 166 60 154 61 142C62 129 63 117 63 104C64 92 65 80 66 70H4C1 70 0 68 0 64L1 43C1 39 2 36 3 33C4 30 5 27 7 24C9 21 12 19 15 18C18 16 22 15 27 15H200C201 15 203 16 204 17C205 17 206 19 206 21L205 44C204 51 202 58 198 63C194 67 187 70 175 70H133Z' fill='#14202B'/></svg>");
+
+      // Calendar day box size in pixels. The gaps between days adjust to it.
+      DaySize = 38;
+
       // The person using the app, lowercased for matching
       MyEmail = Lower(User().Email);
 
-      // Trip dot colors, matched by trip title. Other trips get ColorMuted.
-      TripColors = Table(
-          {Name: "Program-wide", Color: ColorValue("#7A1E3A")},
-          {Name: "James River", Color: ColorValue("#24563A")},
-          {Name: "DR (Winter)", Color: ColorValue("#1D4E73")},
-          {Name: "DR (Thanksgiving)", Color: ColorValue("#9A4410")},
-          {Name: "DR (Summer)", Color: ColorValue("#9C3D5A")},
-          {Name: "SCNTR", Color: ColorValue("#6B3F7A")},
-          {Name: "Rainy Day", Color: ColorValue("#146C6C")},
-          {Name: "Conserving Carolina", Color: ColorValue("#5C6B1F")},
-          {Name: "Further Along", Color: ColorValue("#3D4A8F")}
-      );
-      AvatarColors = [ColorValue("#5B6C8F"), ColorValue("#6B4E7A"), ColorValue("#8A5A3C"), ColorValue("#3F6B52")];
+      // Trip colors, handed out in order. Alt. Breaks (ID 0) comes first, then trips in the order they were added.
+      TripPalette = [ColorValue("#7A1E3A"), ColorValue("#24563A"), ColorValue("#1D4E73"), ColorValue("#9A4410"), ColorValue("#9C3D5A"), ColorValue("#6B3F7A"), ColorValue("#146C6C"), ColorValue("#5C6B1F"), ColorValue("#3D4A8F")];
+      // People circles. The task cards draw theirs from the color codes.
+      AvatarHex = ["#5B6C8F", "#6B4E7A", "#8A5A3C", "#3F6B52"];
+      AvatarColors = ForAll(AvatarHex, ColorValue(Value));
 
-      // Trip titles, loaded once
-      TripTitles = ShowColumns('Task Pickup - Trips', ID, Title);
+      // Badge colors and widths, used by the cards and the sidebar
+      StatusColors = Table(
+          {Name: "Available", Fill: ColorPositiveSoft, Color: ColorPositive, BadgeWidth: 85},
+          {Name: "Due soon", Fill: ColorWarningSoft, Color: ColorWarning, BadgeWidth: 87},
+          {Name: "Overdue", Fill: ColorWarning, Color: ColorWhite, BadgeWidth: 82},
+          {Name: "You're in", Fill: ColorAccentSoft, Color: ColorAccent, BadgeWidth: 83},
+          {Name: "Full", Fill: ColorCanvas, Color: ColorMuted, BadgeWidth: 53},
+          {Name: "Done", Fill: ColorPositiveSoft, Color: ColorPositive, BadgeWidth: 63}
+      );
+
+      // "Lee, Morgan" becomes "Morgan Lee", and "Morgan Lee" becomes "ML"
+      FullName(rawName: Text): Text = With(
+          {comma: Find(",", rawName)},
+          If(comma > 0, Trim(Mid(rawName, comma + 1)) & " " & Trim(Left(rawName, comma - 1)), rawName)
+      );
+      NameInitials(personName: Text): Text = Upper(Left(personName, 1) & Left(Last(Split(personName, " ")).Value, 1));
+
+      // Every trip with its color, plus Alt. Breaks (ID 0) for tasks with no trip
+      TripList = Ungroup(
+          Table(
+              {Rows: Table({TripId: 0, TripTitle: "Alt. Breaks", TripColor: Index(TripPalette, 1).Value})},
+              {
+                  Rows: With(
+                      {added: Sort(ShowColumns('Task Pickup - Trips', ID, Title), ID, SortOrder.Ascending)},
+                      ForAll(
+                          Sequence(CountRows(added)),
+                          With(
+                              {trip: Index(added, Value), place: Value},
+                              {TripId: trip.ID, TripTitle: trip.Title, TripColor: Index(TripPalette, Mod(place, CountRows(TripPalette)) + 1).Value}
+                          )
+                      )
+                  )
+              }
+          ),
+          Rows
+      );
+
+      // My signups, to tell finished tasks from active ones
+      MySignups = ForAll(
+          Filter('Task Pickup - Signups', Participant.Email = MyEmail),
+          {TaskId: Task.Id, MyState: Progress.Value}
+      );
 
       // Open tasks with the extra details the cards need
       TaskRows = AddColumns(
           Filter('Task Pickup - Tasks', Status.Value = "Open"),
-          TripTitle, If(IsBlank(Trip.Id), "Program-wide", LookUp(TripTitles, ID = Trip.Id, Title)),
+          TripKey, Coalesce(Trip.Id, 0),
+          TripTitle, LookUp(TripList, TripId = Coalesce(Trip.Id, 0), TripTitle),
+          TripDotColor, LookUp(TripList, TripId = Coalesce(Trip.Id, 0), TripColor),
           PeopleCount, CountRows(Participants),
           IsMine, !IsBlank(LookUp(Participants, Lower(Email) = MyEmail)),
-          SortDate, Coalesce(DueDate, Date(9999, 12, 31))
+          IsDone, LookUp(MySignups, TaskId = ID, MyState) = "Completed",
+          SearchIn, Title & " " & Description & " " & Concat(Participants, DisplayName, " "),
+          SortDate, Coalesce(DueDate, Date(1900, 1, 1))   // no due date sorts first (ADR 0012)
       );
 
       // What the grid shows: due today or later, no due date, or one you joined (ADR 0010)
       OpenTasks = Sort(
           AddColumns(
-              Filter(TaskRows, IsBlank(DueDate) || DueDate >= Today() || IsMine),
-              OpenSpots, If(IsBlank(Capacity), Blank(), Max(0, Capacity - PeopleCount)),
-              IsFull, !IsBlank(Capacity) && PeopleCount >= Capacity
+              AddColumns(
+                  Filter(TaskRows, IsBlank(DueDate) || DueDate >= Today() || (IsMine && !IsDone)),
+                  OpenSpots, If(IsBlank(Capacity), Blank(), Max(0, Capacity - PeopleCount)),
+                  IsFull, !IsBlank(Capacity) && PeopleCount >= Capacity
+              ),
+              StatusText, If(
+                  IsDone, "Done",
+                  !IsBlank(DueDate) && DueDate < Today(), "Overdue",
+                  IsMine, "You're in",
+                  IsFull, "Full",
+                  !IsBlank(DueDate) && DateDiff(Today(), DueDate) <= 2, "Due soon",
+                  "Available"
+              ),
+              // Circles on the card: two people, "…" for more, then up to two open spots
+              CircleCount, Min(3, PeopleCount) + Min(2, Coalesce(OpenSpots, 0))
           ),
           Text(SortDate, "yyyymmdd") & Lower(Title),
           SortOrder.Ascending
+      );
+
+      // Profile photos of the people on screen. Only people who set a photo are in this list, so everyone else shows initials.
+      PhotoList = Filter(
+          ForAll(
+              Distinct(
+                  Filter(
+                      Ungroup(
+                          Table(
+                              {Rows: Table({PersonEmail: MyEmail})},
+                              {Rows: ForAll(OpenTasks, {PersonEmail: Lower('Created By'.Email)})},
+                              {Rows: ForAll(Ungroup(ShowColumns(OpenTasks, Participants), Participants), {PersonEmail: Lower(Email)})}
+                          ),
+                          Rows
+                      ),
+                      !IsBlank(PersonEmail)
+                  ),
+                  PersonEmail
+              ),
+              With(
+                  {hasPhoto: IfError(Office365Users.UserPhotoMetadata(Value).HasPhoto, false)},
+                  {PersonEmail: Value, Photo: If(hasPhoto, IfError(Office365Users.UserPhotoV2(Value), Blank()))}
+              )
+          ),
+          !IsBlank(Photo)
+      );
+
+      // Each word typed in the search box. A task matches when it contains all of them, in any order.
+      SearchWords = Filter(Split(Trim(SearchBox.Text), " "), !IsBlank(Value));
+
+      // Search and the sidebar filters: a day, trips, time, or only my tasks. The calendar and trip counts ignore them.
+      HasFilters = !IsEmpty(SearchWords) || !IsBlank(varDay) || Coalesce(varMinutes, 0) > 0 || varMine || CountRows(colTrips) > 0;
+      ShownTasks = Filter(
+          OpenTasks,
+          IsEmpty(Filter(SearchWords, !(Value in SearchIn))),
+          IsBlank(varDay) || DueDate = varDay,
+          CountRows(colTrips) = 0 || TripKey in colTrips.TripId,
+          Coalesce(varMinutes, 0) = 0 || (!IsBlank(EstimatedMinutes) && EstimatedMinutes <= varMinutes),
+          !varMine || IsMine
+      );
+      NothingMatches = HasFilters && CountRows(ShownTasks) = 0;
+
+      // Trips with the most tasks first, then A to Z
+      TripRows = Sort(
+          AddColumns(TripList, TaskCount, CountRows(Filter(OpenTasks, TripKey = TripId))),
+          Text(9999 - TaskCount, "0000") & Lower(TripTitle),
+          SortOrder.Ascending
+      );
+
+      // Six weeks of days around the month on screen, with how many tasks are due each day
+      ViewMonth = Coalesce(varMonth, Date(Year(Today()), Month(Today()), 1));
+      CalendarDays = ForAll(
+          Sequence(42),
+          With(
+              {theDay: Date(Year(ViewMonth), Month(ViewMonth), 1 - Weekday(ViewMonth) + Value), place: Value},
+              {
+                  CalDay: theDay,
+                  Col: Mod(place - 1, 7),
+                  InMonth: Month(theDay) = Month(ViewMonth),
+                  DueCount: CountRows(Filter(OpenTasks, DueDate = theDay))
+              }
+          )
+      );
+
+      // The task open in the sidebar (set by clicking a card)
+      SelectedTask = LookUp(OpenTasks, ID = varTaskId);
+
+      // The info boxes in the sidebar. A box only exists when its detail is filled in.
+      TaskFacts = With(
+          {
+              filled: Filter(
+                  Table(
+                      {Caption: "DUE", Detail: If(!IsBlank(SelectedTask.DueDate), Text(SelectedTask.DueDate, "ddd, mmm d"))},
+                      {Caption: "EFFORT", Detail: If(!IsBlank(SelectedTask.EstimatedMinutes), SelectedTask.EstimatedMinutes & " min")},
+                      {Caption: "WHERE", Detail: Trim(SelectedTask.TaskLocation)}
+                  ),
+                  !IsBlank(Detail)
+              )
+          },
+          ForAll(
+              Sequence(CountRows(filled)),
+              With({fact: Index(filled, Value)}, {Caption: fact.Caption, Detail: fact.Detail, Col: Mod(Value - 1, 2)})
+          )
       );
     Theme: =PowerAppsTheme
