@@ -9,6 +9,17 @@ The current candidate keeps the **T** in Task and uses the checkmark as the **i*
 | Light      | [SVG](logos/task-pickup-light.svg) | [PNG](logos/task-pickup-light.png) |
 | Dark       | [SVG](logos/task-pickup-dark.svg)  | [PNG](logos/task-pickup-dark.png)  |
 
+## Standalone mark
+
+<img src="logos/task-pickup-mark-light.png" width="72" alt="Task Pickup checkmark and dot">
+
+The mark uses the two shapes from the **i** in Pickup. Both formats have transparent backgrounds.
+
+| Background | Editable artwork                        | 512 × 512 px                            |
+| ---------- | --------------------------------------- | --------------------------------------- |
+| Light      | [SVG](logos/task-pickup-mark-light.svg) | [PNG](logos/task-pickup-mark-light.png) |
+| Dark       | [SVG](logos/task-pickup-mark-dark.svg)  | [PNG](logos/task-pickup-mark-dark.png)  |
+
 ## Design history
 
 ### Standalone icons
