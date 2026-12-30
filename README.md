@@ -1,4 +1,4 @@
-# Task Pickup
+<img src="design/branding/logos/task-pickup-light-v2.png" alt="Task Pickup logo" width="200">
 
 Task Pickup helps VT Engage Alternative Breaks participants find work across trips and claim an open spot. Task managers publish work, set capacity, and review submissions.
 
