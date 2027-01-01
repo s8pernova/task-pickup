@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Date
 
@@ -10,9 +10,9 @@ Proposed
 
 ## Context
 
-Joining a task runs a Power Automate flow that checks for an open spot and saves the signup. The app waits for the flow to reply, then reloads its lists. Until then, the buttons on every task are turned off, and the app feels stuck.
+Joining a task runs a Power Automate flow that checks for an open spot and saves the signup. The app waits for the flow to reply, then reloads its lists. Turning off the buttons on every task until then makes the app feel stuck.
 
-We first planned to show **You're in** before the flow replied. But the flow can refuse a join. Someone could see **You're in**, close the app, and never learn that they didn't get a spot.
+Showing **You're in** before the flow replies would feel faster. But the flow can refuse a join. Someone could see **You're in**, close the app, and never learn that they didn't get a spot.
 
 ## Decision
 

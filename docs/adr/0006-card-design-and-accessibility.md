@@ -14,10 +14,10 @@ Participants need to compare tasks quickly. A Claimed badge can discourage peopl
 
 ## Decision
 
-Use the [gallery card](https://www.figma.com/design/1z88EOEgu3yly36MixMF3k/Task-Pickup?node-id=4-142) to show availability and open task details before signup.
+Use the task card to show availability and open task details before signup.
 
 Decision details:
 
-- Lead with the trip or explicit **Alt. Breaks** label and Available, Full, or Closed. Show the viewer's own signup separately.
+- Lead with the trip or explicit **Alt. Breaks** label and a badge, such as **Available** or **Full**. The badge shows **You're in** when the viewer has joined.
 - Follow with title, description, work location, duration, deadline, and open spots. Omit empty fields and allow long titles to wrap.
-- End with a capped stack of participants and vacant spots beside View task. Keep the count readable and make names available without hover. See the [card requirements](../requirements.md#task-gallery) for details.
+- End with a capped stack of participants and vacant spots beside the button to join or mark it done. Keep the count readable and make names available without hover. See the [card requirements](../requirements.md#task-gallery) for details.

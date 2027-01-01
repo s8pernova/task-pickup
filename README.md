@@ -4,7 +4,7 @@
 
 Task Pickup helps VT Engage Alternative Breaks participants find work across trips and claim an open spot. Task managers publish work, set capacity, and review submissions.
 
-**Prototype status.** The three lists are in the [VT Engage Alternative Breaks site](https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks) (VT login required). Participants will use a Power Apps app ([ADR 0009](docs/adr/0009-power-apps-app.md)). The [gallery card](design/mockups/gallery-card.png) is the design reference. Participant permissions, the app, and the signup flows are proposals. The first release still needs verification in SharePoint.
+Participants use a Power Apps app ([ADR 0009](docs/adr/0009-power-apps-app.md)). Its data is in the [VT Engage Alternative Breaks site](https://virginiatech.sharepoint.com/sites/VTEngageAlternativeBreaks) (VT login required).
 
 ![Task Pickup prototype with trip filters, a calendar, and open tasks](design/mockups/high-fidelity-prototype.png)
 
@@ -21,12 +21,13 @@ Task Pickup helps VT Engage Alternative Breaks participants find work across tri
 | Save or restore a copy of the app                  | [Power Apps app](power-apps/README.md)                     |
 | Browse UI mockups and logo designs                 | [Mockups](design/mockups/) · [Branding](design/branding/)  |
 | Change a design decision                           | [Decision records](docs/adr/)                              |
+| See what's being worked on                         | [Issues](https://github.com/s8pernova/task-pickup/issues)  |
 
 ## Tool stack
 
 ### SharePoint lists
 
-The database. Trips, Tasks, and Signups live in the VT Engage Alternative Breaks site. Participants can only read them.
+The database. Trips, Tasks, and Signups live in the VT Engage Alternative Breaks site. Participants use the app instead of opening them.
 
 ### Power Apps canvas app
 

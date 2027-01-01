@@ -10,7 +10,7 @@ Accepted
 
 ## Context
 
-Building the signup flow in the Power Automate designer is slow. Each step and expression is added by hand, and the result can't be reviewed as a diff. The Power Platform CLI (`pac`) can export and import flows as JSON, but only flows in a solution. On 2026-12-24 we confirmed that a regular VT account can sign in to `pac` and import a flow into the Personal Productivity environment.
+Building the signup flow in the Power Automate designer is slow. Each step and expression is added by hand, and the result can't be reviewed as a diff. The Power Platform CLI (`pac`) can export and import flows as JSON, but only flows in a solution. A regular VT account can sign in to `pac` and import a flow into the Personal Productivity environment.
 
 ## Decision
 

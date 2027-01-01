@@ -1,6 +1,6 @@
 # Task Pickup branding
 
-The current candidate keeps the **T** in Task and uses the checkmark as the **i** in Pickup. The dot and tapered stroke come from the [Pitch In reference](concepts/integrated/studies/checkmark-reference.png). The smaller previews show how the wordmark fits the 130 × 28 px sidebar space in [Figma](https://www.figma.com/design/TnfmqXqqgaTIp6CHGSgxPP/Concepts?node-id=0-1).
+The logo keeps the **T** in Task and uses the checkmark as the **i** in Pickup. The dot and tapered stroke come from the [Pitch In reference](concepts/integrated/studies/checkmark-reference.png). The smaller previews show how the wordmark fits the 130 × 28 px sidebar space.
 
 ![Checkmark wordmark at large and sidebar sizes on light and dark backgrounds](logos/preview.png)
 

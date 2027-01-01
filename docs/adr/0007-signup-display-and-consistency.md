@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Date
 
@@ -18,6 +18,6 @@ Keep Signups authoritative and use Power Automate to maintain a display summary 
 
 Decision details:
 
-- Rebuild participants, signup count, remaining spots, and availability from current records after claims, withdrawals, capacity changes, and closure.
+- Rebuild the task's participants from Signups each time someone joins, withdraws, or marks it done. The app works out open spots and availability from them.
 - Prevent older refreshes from overwriting newer results. Support rebuilding a stale summary after a failed update.
 - Recheck the task and signup records when accepting a claim under [ADR 0004](0004-signup-integrity-and-lifecycle.md). A card showing an opening cannot reserve it.

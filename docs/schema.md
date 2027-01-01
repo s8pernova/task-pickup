@@ -1,7 +1,7 @@
 # List schema
 
 > [!NOTE]
-> This is the first version of the schema for [Task Pickup](/docs/adr/0002-program-wide-data-model.md).
+> These lists follow the [program-wide data model](/docs/adr/0002-program-wide-data-model.md).
 > Check the internal names in SharePoint before using them in a view or flow.
 
 | List    | Create it as        | Then rename it to       |
